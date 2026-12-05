@@ -7,6 +7,10 @@
   </url>
 
   <url>
+    <loc>https://nomans-math-tools.netlify.app/about.html</loc>
+  </url>
+
+  <url>
     <loc>https://nomans-math-tools.netlify.app/privacy.html</loc>
   </url>
 
@@ -18,4 +22,9 @@
     <loc>https://nomans-math-tools.netlify.app/contact.html</loc>
   </url>
 
+  <url>
+    <loc>https://nomans-math-tools.netlify.app/hcf-lcm-guide.html</loc>
+  </url>
+
 </urlset>
+
