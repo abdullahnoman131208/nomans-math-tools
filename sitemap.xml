@@ -1,4 +1,3 @@
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nomans-math-tools.pages.dev/</loc>
@@ -20,5 +19,8 @@
   </url>
   <url>
     <loc>https://nomans-math-tools.pages.dev/percentage-guide.html</loc>
+  </url>
+  <url>
+    <loc>https://nomans-math-tools.pages.dev/math-practice.html</loc>
   </url>
 </urlset>
