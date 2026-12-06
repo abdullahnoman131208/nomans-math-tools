@@ -4,27 +4,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Learn HCF and LCM with simple definitions, step-by-step examples, differences and practice questions.">
+
 <title>HCF and LCM: Complete Guide with Examples | Noman's Math Tools</title>
+
+<meta name="description" content="Learn HCF and LCM with easy definitions, prime factorization methods, solved examples, differences, formulas and practice questions for students.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="Noman's Math Tools">
+
+<link rel="canonical" href="https://nomans-math-tools.netlify.app/hcf-lcm-guide.html">
+
+<meta property="og:title" content="HCF and LCM: Complete Guide with Examples">
+<meta property="og:description" content="Understand HCF and LCM with simple explanations, solved examples and practice questions.">
+<meta property="og:url" content="https://nomans-math-tools.netlify.app/hcf-lcm-guide.html">
+<meta property="og:type" content="article">
+
 <style>
-body{font-family:Arial,sans-serif;line-height:1.8;margin:0;background:#f5f5fa;color:#333}
-.container{max-width:850px;margin:25px auto;padding:25px;background:white;border-radius:12px}
-h1,h2{color:#5636a5}
-.example{background:#f1edff;padding:15px;border-left:4px solid #5636a5;margin:15px 0}
-a{color:#5636a5}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+    margin: 0;
+    padding: 15px;
+    background: #f5f5fa;
+    color: #333;
+}
+
+.container {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+h1, h2, h3 {
+    color: #5636a5;
+    line-height: 1.4;
+}
+
+h1 {
+    font-size: 30px;
+}
+
+h2 {
+    font-size: 23px;
+    margin-top: 30px;
+}
+
+h3 {
+    font-size: 18px;
+    margin-top: 22px;
+}
+
+p {
+    margin: 12px 0;
+}
+
+.example {
+    background: #f1edff;
+    padding: 15px 20px;
+    border-left: 4px solid #5636a5;
+    margin: 18px 0;
+    border-radius: 6px;
+}
+
+.formula {
+    background: #fff8e8;
+    padding: 15px;
+    border-left: 4px solid #e3a326;
+    margin: 18px 0;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+a {
+    color: #5636a5;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #f1edff;
+    color: #5636a5;
+}
+
+.footer {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer a {
+    margin: 0 7px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 20px;
+        margin: 10px auto;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+}
 </style>
 </head>
+
 <body>
-<div class="container">
+
+<main class="container">
 
 <h1>HCF and LCM: A Complete Guide for Students</h1>
 
-<p>HCF and LCM are important topics in mathematics. Students use these concepts to solve problems involving numbers, equal groups and repeated events.</p>
+<p>
+HCF and LCM are two important topics in mathematics. They are used to solve problems involving factors, multiples, equal groups and repeated events. In this guide, you will learn their definitions, methods, formulas and examples step by step.
+</p>
 
 <h2>1. What is HCF?</h2>
-<p>HCF stands for Highest Common Factor. It is the greatest number that divides two or more numbers exactly without leaving a remainder.</p>
+
+<p>
+HCF stands for <strong>Highest Common Factor</strong>. It is the greatest number that divides two or more given numbers exactly without leaving any remainder.
+</p>
 
 <h3>Example: Find the HCF of 12 and 18.</h3>
+
 <div class="example">
 <p>Factors of 12 = 1, 2, 3, 4, 6, 12</p>
 <p>Factors of 18 = 1, 2, 3, 6, 9, 18</p>
@@ -33,57 +171,170 @@ a{color:#5636a5}
 </div>
 
 <h2>2. What is LCM?</h2>
-<p>LCM stands for Least Common Multiple. It is the smallest positive number that is exactly divisible by two or more given numbers.</p>
+
+<p>
+LCM stands for <strong>Least Common Multiple</strong>. It is the smallest positive number that is exactly divisible by two or more given numbers.
+</p>
 
 <h3>Example: Find the LCM of 4 and 6.</h3>
+
 <div class="example">
-<p>Multiples of 4 = 4, 8, 12, 16, 20...</p>
-<p>Multiples of 6 = 6, 12, 18, 24...</p>
+<p>Multiples of 4 = 4, 8, 12, 16, 20, 24...</p>
+<p>Multiples of 6 = 6, 12, 18, 24, 30...</p>
 <p>The smallest common multiple is 12.</p>
 <p><strong>LCM = 12</strong></p>
 </div>
 
 <h2>3. Difference Between HCF and LCM</h2>
-<ul>
-<li>HCF is the greatest common factor.</li>
-<li>LCM is the smallest common multiple.</li>
-<li>HCF divides the given numbers exactly.</li>
-<li>LCM is divisible by the given numbers exactly.</li>
-</ul>
+
+<table>
+<tr>
+<th>HCF</th>
+<th>LCM</th>
+</tr>
+<tr>
+<td>Highest Common Factor</td>
+<td>Least Common Multiple</td>
+</tr>
+<tr>
+<td>It is the greatest common factor.</td>
+<td>It is the smallest positive common multiple.</td>
+</tr>
+<tr>
+<td>It divides the given numbers exactly.</td>
+<td>It is divisible by the given numbers exactly.</td>
+</tr>
+</table>
 
 <h2>4. Prime Factorization Method</h2>
+
+<p>
+Prime factorization means expressing a number as a product of prime numbers.
+</p>
+
+<h3>Example: Find the HCF and LCM of 12 and 18.</h3>
+
 <div class="example">
-<p>Find HCF and LCM of 12 and 18.</p>
+<p>Step 1: Find the prime factors.</p>
 <p>12 = 2 × 2 × 3 = 2² × 3</p>
 <p>18 = 2 × 3 × 3 = 2 × 3²</p>
+
+<p>Step 2: Find the HCF.</p>
+<p>Take the common prime factors with the smallest powers.</p>
 <p>HCF = 2 × 3 = <strong>6</strong></p>
+
+<p>Step 3: Find the LCM.</p>
+<p>Take all prime factors with the greatest powers.</p>
 <p>LCM = 2² × 3² = <strong>36</strong></p>
 </div>
 
-<h2>5. Relationship Between HCF and LCM</h2>
-<p>For two positive integers:</p>
+<h2>5. Division Method</h2>
+
+<p>
+The division method is another useful way to find the HCF of two numbers.
+</p>
+
+<h3>Example: Find the HCF of 48 and 18.</h3>
+
 <div class="example">
-<p>HCF × LCM = Product of the two numbers</p>
-<p>6 × 36 = 12 × 18</p>
-<p>216 = 216</p>
+<p>48 ÷ 18 = 2, remainder 12</p>
+<p>18 ÷ 12 = 1, remainder 6</p>
+<p>12 ÷ 6 = 2, remainder 0</p>
+<p>When the remainder becomes zero, the last divisor is the HCF.</p>
+<p><strong>HCF = 6</strong></p>
 </div>
 
-<h2>6. Practice Questions</h2>
+<h2>6. Relationship Between HCF and LCM</h2>
+
+<p>
+For any two positive integers, the product of their HCF and LCM is equal to the product of the two numbers.
+</p>
+
+<div class="formula">
+HCF × LCM = First Number × Second Number
+</div>
+
+<div class="example">
+<p>For 12 and 18:</p>
+<p>HCF = 6</p>
+<p>LCM = 36</p>
+<p>6 × 36 = 12 × 18</p>
+<p>216 = 216</p>
+<p><strong>Therefore, the formula is verified.</strong></p>
+</div>
+
+<h2>7. When Do We Use HCF and LCM?</h2>
+
+<h3>Uses of HCF</h3>
+<ul>
+<li>Dividing objects into equal groups.</li>
+<li>Finding the largest possible equal size.</li>
+<li>Solving problems involving equal distribution.</li>
+</ul>
+
+<h3>Uses of LCM</h3>
+<ul>
+<li>Finding when repeated events happen together.</li>
+<li>Solving problems involving common time intervals.</li>
+<li>Finding a common denominator in fractions.</li>
+</ul>
+
+<h2>8. Practice Questions</h2>
+
+<p>Try to solve these questions yourself:</p>
+
 <ol>
 <li>Find the HCF of 24 and 36.</li>
 <li>Find the LCM of 8 and 12.</li>
 <li>Find the HCF of 42 and 84.</li>
 <li>Find the LCM of 5 and 15.</li>
 <li>Find the HCF and LCM of 12 and 20.</li>
+<li>Find the HCF of 30, 45 and 60.</li>
+<li>Find the LCM of 6, 8 and 12.</li>
 </ol>
 
-<h2>7. Conclusion</h2>
-<p>HCF and LCM are useful mathematical concepts. Regular practice and understanding the methods can help students solve these problems easily.</p>
+<h2>9. Answers to Practice Questions</h2>
 
-<p>Use our <a href="index.html">Noman's Math Tools</a> website for more useful calculation tools.</p>
+<div class="example">
+<p>1. HCF of 24 and 36 = <strong>12</strong></p>
+<p>2. LCM of 8 and 12 = <strong>24</strong></p>
+<p>3. HCF of 42 and 84 = <strong>42</strong></p>
+<p>4. LCM of 5 and 15 = <strong>15</strong></p>
+<p>5. HCF = <strong>4</strong>, LCM = <strong>60</strong></p>
+<p>6. HCF of 30, 45 and 60 = <strong>15</strong></p>
+<p>7. LCM of 6, 8 and 12 = <strong>24</strong></p>
+</div>
 
-<p><a href="index.html">← Back to Home</a></p>
+<h2>10. Conclusion</h2>
+
+<p>
+HCF and LCM are essential mathematical concepts. Understanding their definitions and methods makes problem-solving easier. Regular practice will help students improve their mathematical skills.
+</p>
+
+<p>
+You can also use our online calculators to solve mathematical problems quickly.
+</p>
+
+<p>
+<a href="index.html"><strong>Visit Noman's Math Tools</strong></a>
+to explore free online calculators and other useful tools.
+</p>
+
+<div class="footer">
+
+<p>
+<a href="index.html">Home</a> |
+<a href="about.html">About Us</a> |
+<a href="contact.html">Contact</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms & Conditions</a>
+</p>
+
+<p>© 2026 Noman's Math Tools. All rights reserved.</p>
 
 </div>
+
+</main>
+
 </body>
 </html>
