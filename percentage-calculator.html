@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Percentage Calculator - Free Online Calculator | Noman's Math Tools</title>
+<meta name="description" content="Calculate percentages easily with this free online percentage calculator. Find percentage, percentage of a number, increase and decrease.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nomans-math-tools.pages.dev/percentage-calculator.html">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f6ff;color:#252544;line-height:1.7}
+header{background:linear-gradient(120deg,#4932b4,#8663ed);color:white;text-align:center;padding:30px 15px}
+header h1{font-size:27px}
+nav{background:white;padding:14px;text-align:center;box-shadow:0 2px 8px #ddd}
+nav a{color:#5940c5;text-decoration:none;margin:0 9px;font-weight:bold;font-size:14px}
+.container{max-width:750px;margin:30px auto;padding:15px}
+.card{background:white;padding:25px;border-radius:14px;box-shadow:0 3px 14px #ddd;margin-bottom:22px}
+h2{color:#5036b7;margin-bottom:15px}
+h3{color:#5036b7;margin:15px 0 8px}
+label{display:block;font-weight:bold;margin:13px 0 6px}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{width:100%;padding:13px;margin-top:15px;background:#6545db;color:white;border:0;border-radius:8px;font-size:16px;cursor:pointer}
+button:hover{background:#4932b4}
+.result{display:none;margin-top:15px;padding:15px;background:#f0edff;border-radius:10px;font-weight:bold;color:#5036b7}
+footer{background:#252044;color:white;text-align:center;padding:25px 10px;margin-top:35px}
+footer a{color:white;margin:5px;text-decoration:none}
+@media(max-width:480px){header h1{font-size:23px}.card{padding:18px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Percentage Calculator</h1>
+<p>Calculate Percentages Quickly and Easily</p>
+</header>
+
+<nav>
+<a href="/">Home</a>
+<a href="/#tools">All Tools</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<main class="container">
+
+<section class="card">
+<h2>Percentage of a Number</h2>
+<p>Find a percentage of any number.</p>
+
+<label for="percent1">Percentage (%)</label>
+<input type="number" id="percent1" placeholder="Example: 20">
+
+<label for="number1">Number</label>
+<input type="number" id="number1" placeholder="Example: 500">
+
+<button onclick="calculatePercentage()">Calculate</button>
+<div class="result" id="result1" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>What Percentage Is One Number of Another?</h2>
+
+<label for="part">Part</label>
+<input type="number" id="part" placeholder="Example: 25">
+
+<label for="whole">Whole</label>
+<input type="number" id="whole" placeholder="Example: 100">
+
+<button onclick="findPercentage()">Calculate</button>
+<div class="result" id="result2" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>Percentage Increase or Decrease</h2>
+
+<label for="oldValue">Original Value</label>
+<input type="number" id="oldValue" placeholder="Example: 100">
+
+<label for="newValue">New Value</label>
+<input type="number" id="newValue" placeholder="Example: 120">
+
+<button onclick="calculateChange()">Calculate Change</button>
+<div class="result" id="result3" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>Percentage Formula</h2>
+<p>Percentage of a number = (Percentage ÷ 100) × Number</p>
+<p>Percentage = (Part ÷ Whole) × 100</p>
+<p>Percentage Change = ((New Value − Original Value) ÷ Original Value) × 100</p>
+</section>
+
+<section class="card">
+<h2>How to Use</h2>
+<ol style="padding-left:22px">
+<li>Choose the calculator you need.</li>
+<li>Enter the required numbers.</li>
+<li>Click the Calculate button.</li>
+<li>View your result instantly.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+<h3 style="color:white">Noman's Math Tools</h3>
+<p>Free Online Math Calculators & Student Tools</p>
+<p>
+<a href="/">Home</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+<p>© 2026 Noman's Math Tools. All Rights Reserved.</p>
+</footer>
+
+<script>
+function getNumber(id){
+return Number(document.getElementById(id).value);
+}
+
+function showResult(id,message){
+const box=document.getElementById(id);
+box.style.display="block";
+box.textContent=message;
+}
+
+function calculatePercentage(){
+const p=getNumber("percent1");
+const n=getNumber("number1");
+
+if(document.getElementById("percent1").value==="" ||
+document.getElementById("number1").value===""){
+showResult("result1","Please enter both values.");
+return;
+}
+
+showResult("result1",p+"% of "+n+" = "+((p/100)*n));
+}
+
+function findPercentage(){
+const part=getNumber("part");
+const whole=getNumber("whole");
+
+if(document.getElementById("part").value==="" ||
+document.getElementById("whole").value===""){
+showResult("result2","Please enter both values.");
+return;
+}
+
+if(whole===0){
+showResult("result2","Whole cannot be zero.");
+return;
+}
+
+showResult("result2",(part/whole*100).toFixed(2)+"%");
+}
+
+function calculateChange(){
+const oldV=getNumber("oldValue");
+const newV=getNumber("newValue");
+
+if(document.getElementById("oldValue").value==="" ||
+document.getElementById("newValue").value===""){
+showResult("result3","Please enter both values.");
+return;
+}
+
+if(oldV===0){
+showResult("result3","Original value cannot be zero.");
+return;
+}
+
+const change=((newV-oldV)/Math.abs(oldV))*100;
+const type=change>0?"Increase":change<0?"Decrease":"No Change";
+
+showResult("result3",type+": "+Math.abs(change).toFixed(2)+"%");
+}
+</script>
+
+</body>
+</html>
