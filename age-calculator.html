@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Age Calculator - Calculate Your Exact Age | Noman's Math Tools</title>
+
+<meta name="description" content="Calculate your exact age in years, months and days using this free online age calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nomans-math-tools.pages.dev/age-calculator.html">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#f5f6ff;
+color:#252544;
+line-height:1.7;
+}
+
+header{
+background:linear-gradient(120deg,#4932b4,#8663ed);
+color:white;
+text-align:center;
+padding:30px 15px;
+}
+
+header h1{font-size:27px}
+
+nav{
+background:white;
+padding:14px;
+text-align:center;
+box-shadow:0 2px 8px #ddd;
+}
+
+nav a{
+color:#5940c5;
+text-decoration:none;
+margin:0 9px;
+font-weight:bold;
+font-size:14px;
+}
+
+.container{
+max-width:750px;
+margin:30px auto;
+padding:15px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:14px;
+box-shadow:0 3px 14px #ddd;
+margin-bottom:22px;
+}
+
+h2{
+color:#5036b7;
+margin-bottom:15px;
+text-align:center;
+}
+
+label{
+display:block;
+font-weight:bold;
+margin:15px 0 7px;
+}
+
+input{
+width:100%;
+padding:13px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:13px;
+margin-top:18px;
+background:#6545db;
+color:white;
+border:0;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{background:#4932b4}
+
+.result{
+display:none;
+margin-top:20px;
+padding:18px;
+background:#f0edff;
+border-radius:10px;
+text-align:center;
+}
+
+.result strong{
+font-size:22px;
+color:#5036b7;
+}
+
+footer{
+background:#252044;
+color:white;
+text-align:center;
+padding:25px 10px;
+margin-top:35px;
+}
+
+footer a{
+color:white;
+margin:5px;
+text-decoration:none;
+}
+
+@media(max-width:480px){
+header h1{font-size:23px}
+.card{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎂 Age Calculator</h1>
+<p>Calculate Your Exact Age Online</p>
+</header>
+
+<nav>
+<a href="/">Home</a>
+<a href="/#tools">All Tools</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<main class="container">
+
+<section class="card">
+<h2>Calculate Your Age</h2>
+
+<p>Enter your date of birth to calculate your exact age in years, months and days.</p>
+
+<label for="dob">Date of Birth</label>
+<input type="date" id="dob">
+
+<button onclick="calculateAge()">Calculate My Age</button>
+
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>About Age Calculator</h2>
+
+<p>This free Age Calculator helps you find your exact age from your date of birth to today's date.</p>
+
+<p>You can calculate your age in years, months and days without doing manual calculations.</p>
+</section>
+
+<section class="card">
+<h2>How to Use</h2>
+<ol style="padding-left:22px">
+<li>Select your date of birth.</li>
+<li>Click the Calculate My Age button.</li>
+<li>Your exact age will appear below.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+<h3>Noman's Math Tools</h3>
+<p>Free Online Math Calculators & Student Tools</p>
+<p>
+<a href="/">Home</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+<p>© 2026 Noman's Math Tools. All Rights Reserved.</p>
+</footer>
+
+<script>
+const dobInput=document.getElementById("dob");
+
+const today=new Date();
+const todayString=[
+today.getFullYear(),
+String(today.getMonth()+1).padStart(2,"0"),
+String(today.getDate()).padStart(2,"0")
+].join("-");
+
+dobInput.max=todayString;
+
+function calculateAge(){
+
+const value=dobInput.value;
+const result=document.getElementById("result");
+
+if(!value){
+result.style.display="block";
+result.innerHTML="Please select your date of birth.";
+return;
+}
+
+const birth=new Date(value+"T00:00:00");
+const now=new Date();
+now.setHours(0,0,0,0);
+
+if(birth>now){
+result.style.display="block";
+result.innerHTML="Future date is not valid.";
+return;
+}
+
+let years=now.getFullYear()-birth.getFullYear();
+let months=now.getMonth()-birth.getMonth();
+let days=now.getDate()-birth.getDate();
+
+if(days<0){
+months--;
+const previousMonthDays=new Date(
+now.getFullYear(),
+now.getMonth(),
+0
+).getDate();
+
+days+=previousMonthDays;
+}
+
+if(months<0){
+years--;
+months+=12;
+}
+
+result.style.display="block";
+result.innerHTML=
+"<strong>Your Exact Age</strong><br><br>"+
+years+" Years, "+months+" Months, "+days+" Days";
+}
+</script>
+
+</body>
+</html>
