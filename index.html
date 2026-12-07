@@ -7,9 +7,9 @@
 
 <title>Noman's Math Tools - Free Online Math & Student Calculators</title>
 
-<meta name="description" content="Use free online math calculators and student tools at Noman's Math Tools. Calculate HCF, LCM, percentage, GPA, BMI, age, dates and generate QR codes.">
+<meta name="description" content="Use 13 free online math calculators and student tools at Noman's Math Tools. Calculate HCF, LCM, percentage, GPA, BMI, age, dates, generate QR codes and more.">
 
-<meta name="keywords" content="free math tools, online calculator, HCF calculator, LCM calculator, percentage calculator, GPA calculator, BMI calculator, scientific calculator, student tools">
+<meta name="keywords" content="free math tools, online calculator, HCF calculator, LCM calculator, percentage calculator, GPA calculator, BMI calculator, scientific calculator, student tools, word counter, password generator">
 
 <meta name="author" content="Noman's Math Tools">
 <meta name="robots" content="index, follow">
@@ -17,16 +17,24 @@
 <link rel="canonical" href="https://nomans-math-tools.pages.dev/">
 
 <meta property="og:title" content="Noman's Math Tools - Free Online Calculators">
-<meta property="og:description" content="Free math calculators and useful student tools for everyday learning.">
+<meta property="og:description" content="Explore 13 free math calculators and useful student tools for everyday learning.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://nomans-math-tools.netlify.app/">
+<meta property="og:url" content="https://nomans-math-tools.pages.dev/">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Noman's Math Tools">
 <meta name="twitter:description" content="Free online math and student calculators.">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html{
+scroll-behavior:smooth;
+}
 
 body{
 font-family:Arial,sans-serif;
@@ -39,17 +47,26 @@ header{
 background:linear-gradient(120deg,#4932b4,#8663ed);
 color:white;
 text-align:center;
-padding:30px 15px;
+padding:35px 15px;
 }
 
-header h1{font-size:28px}
-header p{margin-top:9px}
+header h1{
+font-size:29px;
+}
+
+header p{
+margin-top:9px;
+font-size:15px;
+}
 
 nav{
 background:white;
-padding:15px;
+padding:15px 10px;
 text-align:center;
 box-shadow:0 2px 8px #ddd;
+position:sticky;
+top:0;
+z-index:100;
 }
 
 nav a{
@@ -60,11 +77,13 @@ font-size:14px;
 font-weight:bold;
 }
 
-nav a:hover{text-decoration:underline}
+nav a:hover{
+text-decoration:underline;
+}
 
 .hero{
 text-align:center;
-padding:40px 15px;
+padding:45px 15px 30px;
 }
 
 .hero h2{
@@ -75,22 +94,28 @@ color:#4e35bb;
 .hero p{
 margin:12px auto;
 color:#666;
-max-width:650px;
+max-width:700px;
 }
 
 .search{
 display:block;
 width:90%;
-max-width:450px;
+max-width:480px;
 margin:22px auto;
-padding:14px;
+padding:15px;
 border:1px solid #ddd;
 border-radius:10px;
 font-size:16px;
+outline:none;
+}
+
+.search:focus{
+border-color:#6545db;
+box-shadow:0 0 5px #b9a9f5;
 }
 
 .container{
-max-width:1000px;
+max-width:1050px;
 margin:auto;
 padding:15px;
 }
@@ -98,13 +123,13 @@ padding:15px;
 .section-title{
 text-align:center;
 margin:25px 0;
-font-size:23px;
+font-size:24px;
 color:#40318e;
 }
 
 .intro{
 max-width:850px;
-margin:15px auto;
+margin:15px auto 25px;
 line-height:1.8;
 color:#555;
 text-align:center;
@@ -112,130 +137,151 @@ text-align:center;
 
 .grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-gap:14px;
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:17px;
 }
 
 .card{
 background:white;
-padding:20px 12px;
+padding:22px 14px;
 border-radius:13px;
 text-align:center;
 box-shadow:0 3px 12px #ddd;
 cursor:pointer;
-transition:transform .2s;
+transition:transform .2s,box-shadow .2s;
+text-decoration:none;
+color:inherit;
+display:block;
 }
 
-.card:hover{transform:translateY(-4px)}
-.card:active{transform:scale(.97)}
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 6px 18px #ccc;
+}
 
-.emoji{font-size:30px}
+.card:active{
+transform:scale(.97);
+}
+
+.emoji{
+font-size:34px;
+}
 
 .card h3{
-font-size:15px;
+font-size:16px;
 margin-top:10px;
+color:#40318e;
 }
 
 .card p{
-font-size:12px;
+font-size:13px;
 color:#777;
 margin-top:6px;
 }
 
-.tool-box{
-display:none;
+.tool-count{
+text-align:center;
+color:#6545db;
+font-weight:bold;
+margin:10px 0 20px;
+}
+
+.info-section{
 background:white;
+border-radius:13px;
+padding:25px;
 margin:25px auto;
-padding:22px;
-border-radius:14px;
-max-width:550px;
-box-shadow:0 3px 14px #ddd;
+box-shadow:0 3px 12px #ddd;
 }
 
-.tool-box h2{
+.info-section p{
+color:#555;
+line-height:1.9;
 text-align:center;
-margin-bottom:18px;
-color:#543bc0;
 }
 
-.tool-box input,
-.tool-box select,
-.tool-box textarea{
-width:100%;
-padding:12px;
-margin:7px 0;
-border:1px solid #ccc;
-border-radius:7px;
-font-size:15px;
-}
-
-.tool-box button{
-background:#6545db;
-color:white;
-border:0;
-padding:12px 18px;
-border-radius:7px;
-margin:5px 2px;
-cursor:pointer;
-}
-
-.tool-box button:hover{background:#4932b4}
-
-.result{
-margin-top:15px;
-padding:12px;
-background:#f0edff;
-border-radius:8px;
-word-break:break-word;
-}
-
-.close{background:#777!important}
-
-.scientific{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:7px;
-}
-
-.scientific button{
-margin:0;
-padding:14px 5px;
-font-size:16px;
-}
-
-.qr{
+.no-results{
+display:none;
 text-align:center;
-margin-top:15px;
-}
-
-.qr img{
-max-width:220px;
-width:100%;
+padding:25px;
+color:#777;
 }
 
 footer{
 text-align:center;
 background:#252044;
 color:white;
-padding:25px 15px;
-margin-top:35px;
+padding:30px 15px;
+margin-top:40px;
 }
 
-footer p{font-size:13px;margin:10px}
+footer h3{
+font-size:21px;
+}
+
+footer p{
+font-size:13px;
+margin:10px;
+}
 
 footer a{
 color:white;
 text-decoration:none;
-margin:5px;
+margin:5px 7px;
 display:inline-block;
 }
 
-footer a:hover{text-decoration:underline}
+footer a:hover{
+text-decoration:underline;
+}
 
-@media(max-width:480px){
-header h1{font-size:24px}
-.hero h2{font-size:23px}
-nav a{margin:5px;font-size:13px}
+.back-top{
+display:inline-block;
+margin-top:12px;
+color:#fff;
+text-decoration:underline;
+}
+
+@media(max-width:600px){
+
+header h1{
+font-size:24px;
+}
+
+.hero h2{
+font-size:23px;
+}
+
+nav{
+padding:12px 5px;
+}
+
+nav a{
+margin:5px 7px;
+font-size:13px;
+}
+
+.grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.card{
+padding:18px 9px;
+}
+
+.card h3{
+font-size:14px;
+}
+
+.card p{
+font-size:12px;
+}
+
+.section-title{
+font-size:21px;
+}
+
 }
 </style>
 </head>
@@ -257,6 +303,7 @@ nav a{margin:5px;font-size:13px}
 <main>
 
 <section class="hero">
+
 <h2>Free Online Math Tools for Students and Everyone</h2>
 
 <p>
@@ -273,6 +320,7 @@ placeholder="🔍 Search your tools..."
 aria-label="Search calculators and tools"
 oninput="searchTools()"
 >
+
 </section>
 
 <section class="container" id="tools">
@@ -280,119 +328,128 @@ oninput="searchTools()"
 <h2 class="section-title">Explore Our Free Online Tools</h2>
 
 <p class="intro">
-Choose a calculator below to solve mathematical problems,
-calculate percentages, find HCF and LCM, calculate GPA,
-convert units and use other useful student tools.
+Choose from our collection of free online calculators.
+Calculate percentages, find HCF and LCM, calculate GPA and BMI,
+convert units, generate QR codes and use many other useful tools.
 </p>
+
+<p class="tool-count">13 Free Online Tools Available</p>
 
 <div class="grid" id="toolGrid">
 
-<div class="card" onclick="openTool('age')">
+<a class="card" href="age-calculator.html">
 <div class="emoji">🎂</div>
 <h3>Age Calculator</h3>
-<p>Calculate your exact age</p>
-</div>
+<p>Calculate your exact age in years, months and days.</p>
+</a>
 
-<div class="card" onclick="openTool('percentage')">
+<a class="card" href="percentage-calculator.html">
 <div class="emoji">📊</div>
 <h3>Percentage Calculator</h3>
-<p>Calculate percentages easily</p>
-</div>
+<p>Calculate percentages, increase and decrease.</p>
+</a>
 
-<div class="card" onclick="openTool('hcf')">
+<a class="card" href="hcf-calculator.html">
 <div class="emoji">➗</div>
 <h3>HCF Calculator</h3>
-<p>Find the highest common factor</p>
-</div>
+<p>Find the highest common factor of numbers.</p>
+</a>
 
-<div class="card" onclick="openTool('lcm')">
+<a class="card" href="lcm-calculator.html">
 <div class="emoji">✖️</div>
 <h3>LCM Calculator</h3>
-<p>Find the least common multiple</p>
-</div>
+<p>Find the least common multiple of numbers.</p>
+</a>
 
-<div class="card" onclick="openTool('bmi')">
+<a class="card" href="bmi-calculator.html">
 <div class="emoji">⚖️</div>
 <h3>BMI Calculator</h3>
-<p>Calculate body mass index</p>
-</div>
+<p>Calculate your body mass index.</p>
+</a>
 
-<div class="card" onclick="openTool('gpa')">
+<a class="card" href="gpa-calculator.html">
 <div class="emoji">🎓</div>
 <h3>GPA Calculator</h3>
-<p>Calculate your GPA</p>
-</div>
+<p>Calculate your average GPA for subjects.</p>
+</a>
 
-<div class="card" onclick="openTool('calculator')">
+<a class="card" href="basic-calculator.html">
 <div class="emoji">🧮</div>
 <h3>Basic Calculator</h3>
-<p>Perform basic calculations</p>
-</div>
+<p>Perform addition, subtraction, multiplication and division.</p>
+</a>
 
-<div class="card" onclick="openTool('password')">
+<a class="card" href="password-generator.html">
 <div class="emoji">🔐</div>
 <h3>Password Generator</h3>
-<p>Create random passwords</p>
-</div>
+<p>Create strong random passwords securely.</p>
+</a>
 
-<div class="card" onclick="openTool('word')">
+<a class="card" href="word-counter.html">
 <div class="emoji">📝</div>
 <h3>Word Counter</h3>
-<p>Count words and characters</p>
-</div>
+<p>Count words, characters, sentences and paragraphs.</p>
+</a>
 
-<div class="card" onclick="openTool('converter')">
+<a class="card" href="unit-converter.html">
 <div class="emoji">📏</div>
 <h3>Unit Converter</h3>
-<p>Convert meters to feet</p>
-</div>
+<p>Convert length, weight, temperature and time.</p>
+</a>
 
-<div class="card" onclick="openTool('scientific')">
+<a class="card" href="scientific-calculator.html">
 <div class="emoji">🔬</div>
 <h3>Scientific Calculator</h3>
-<p>Perform advanced calculations</p>
-</div>
+<p>Perform advanced scientific calculations.</p>
+</a>
 
-<div class="card" onclick="openTool('date')">
+<a class="card" href="date-difference.html">
 <div class="emoji">📅</div>
-<h3>Date Difference</h3>
-<p>Calculate days between dates</p>
-</div>
+<h3>Date Difference Calculator</h3>
+<p>Calculate the time between two dates.</p>
+</a>
 
-<div class="card" onclick="openTool('qr')">
+<a class="card" href="qr-generator.html">
 <div class="emoji">📱</div>
 <h3>QR Code Generator</h3>
-<p>Create QR codes from text or URLs</p>
-</div>
+<p>Create and download QR codes from text or URLs.</p>
+</a>
 
 </div>
+
+<p class="no-results" id="noResults">
+No matching tools found. Try another search.
+</p>
+
 </section>
 
-<div class="tool-box" id="toolBox">
-<h2 id="toolTitle">Calculator</h2>
-<div id="toolContent"></div>
-<div id="result"></div>
-<button class="close" onclick="closeTool()">Close Tool</button>
-</div>
-
 <section class="container" id="about">
+
+<div class="info-section">
+
 <h2 class="section-title">About Noman's Math Tools</h2>
 
-<p class="intro">
+<p>
 Noman's Math Tools is a free online platform designed to help
 students, teachers and everyday users with mathematical
 calculations and useful digital tools.
 
 Our collection includes HCF and LCM calculators,
 percentage calculators, GPA calculators, BMI calculators,
-scientific calculators and other educational utilities.
+scientific calculators, age calculators and other educational utilities.
 
 Our goal is to make mathematics easier and more accessible
 through simple and easy-to-use online tools.
+
+All our tools are free to use and do not require registration.
 </p>
+
+</div>
+
 </section>
 
 <section class="container" id="guides">
+
 <h2 class="section-title">Free Math Guides & Practice</h2>
 
 <p class="intro">
@@ -403,411 +460,80 @@ mathematical topics.
 
 <div class="grid">
 
-<div class="card" onclick="location.href='hcf-lcm-guide.html'">
+<a class="card" href="hcf-lcm-guide.html">
 <div class="emoji">📘</div>
 <h3>HCF & LCM Guide</h3>
-<p>Learn HCF and LCM with examples</p>
-</div>
+<p>Learn HCF and LCM with examples.</p>
+</a>
 
-<div class="card" onclick="location.href='percentage-guide.html'">
+<a class="card" href="percentage-guide.html">
 <div class="emoji">📗</div>
 <h3>Percentage Guide</h3>
-<p>Learn percentage calculations</p>
-</div>
+<p>Learn percentage calculations.</p>
+</a>
 
-<div class="card" onclick="location.href='math-practice.html'">
+<a class="card" href="math-practice.html">
 <div class="emoji">✏️</div>
 <h3>Math Practice Questions</h3>
-<p>Practice mathematics for Class 6–10</p>
-</div>
+<p>Practice mathematics for Class 6–10.</p>
+</a>
 
 </div>
+
 </section>
 
 </main>
 
 <footer>
+
 <h3>Noman's Math Tools</h3>
+
 <p>Free Online Math Calculators & Student Tools</p>
 
 <p>
-<a href="about.html">About Us</a> |
-<a href="contact.html">Contact Us</a> |
-<a href="privacy.html">Privacy Policy</a> |
+<a href="/">Home</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact Us</a>
+</p>
+
+<p>
+<a href="privacy.html">Privacy Policy</a>
 <a href="terms.html">Terms & Conditions</a>
 </p>
 
 <p>
 © 2026 Noman's Math Tools. All Rights Reserved.
 </p>
+
+<a class="back-top" href="#">Back to Top ↑</a>
+
 </footer>
 
 <script>
 
-const box=document.getElementById('toolBox');
-const content=document.getElementById('toolContent');
-const result=document.getElementById('result');
-const title=document.getElementById('toolTitle');
-
-const tools={
-
-age:['Age Calculator',`
-<label for="date">Date of Birth</label>
-<input type="date" id="date">
-<button onclick="calculateAge()">Calculate Age</button>
-`],
-
-percentage:['Percentage Calculator',`
-<label for="a">Obtained Number</label>
-<input type="number" id="a" placeholder="Obtained number">
-<label for="b">Total Number</label>
-<input type="number" id="b" placeholder="Total number">
-<button onclick="percent()">Calculate Percentage</button>
-`],
-
-hcf:['HCF Calculator',`
-<input type="number" id="a" placeholder="First number">
-<input type="number" id="b" placeholder="Second number">
-<button onclick="hcf()">Calculate HCF</button>
-`],
-
-lcm:['LCM Calculator',`
-<input type="number" id="a" placeholder="First number">
-<input type="number" id="b" placeholder="Second number">
-<button onclick="lcm()">Calculate LCM</button>
-`],
-
-bmi:['BMI Calculator',`
-<input type="number" id="a" placeholder="Weight in kg">
-<input type="number" id="b" placeholder="Height in cm">
-<button onclick="bmi()">Calculate BMI</button>
-`],
-
-gpa:['GPA Calculator',`
-<input type="number" id="a" placeholder="GPA between 0 and 5" min="0" max="5" step="0.01">
-<button onclick="gpa()">Calculate GPA</button>
-`],
-
-calculator:['Basic Calculator',`
-<input type="number" id="a" placeholder="First number">
-<input type="number" id="b" placeholder="Second number">
-<button onclick="calc('+')">+</button>
-<button onclick="calc('-')">−</button>
-<button onclick="calc('*')">×</button>
-<button onclick="calc('/')">÷</button>
-`],
-
-password:['Password Generator',`
-<input type="number" id="a" placeholder="Password length" value="12">
-<button onclick="password()">Generate Password</button>
-`],
-
-word:['Word Counter',`
-<textarea id="a" rows="5" placeholder="Write your text"></textarea>
-<button onclick="word()">Count Words</button>
-`],
-
-converter:['Length Converter',`
-<input type="number" id="a" placeholder="Enter meters">
-<button onclick="convert()">Convert to Feet</button>
-`],
-
-scientific:['Scientific Calculator',`
-<input id="display" placeholder="Enter expression" readonly>
-<div class="scientific">
-${['7','8','9','/','4','5','6','*','1','2','3','-','0','.','(',')','sin','cos','tan','+','log','√','π','='].map(x=>`<button onclick="sci('${x}')">${x}</button>`).join('')}
-</div>
-`],
-
-date:['Date Difference Calculator',`
-<label for="start">Start Date</label>
-<input type="date" id="start">
-<label for="end">End Date</label>
-<input type="date" id="end">
-<button onclick="dateDiff()">Calculate Difference</button>
-`],
-
-qr:['QR Code Generator',`
-<input id="qrtext" placeholder="Enter text or website URL">
-<button onclick="makeQR()">Generate QR Code</button>
-<div class="qr" id="qrimage"></div>
-`]
-
-};
-
-function openTool(type){
-box.style.display='block';
-result.innerHTML='';
-content.innerHTML=tools[type][1];
-title.textContent=tools[type][0];
-box.scrollIntoView({behavior:'smooth'});
-}
-
-function show(v){
-result.innerHTML='<div class="result">'+v+'</div>';
-}
-
-function num(id){
-return Number(document.getElementById(id).value);
-}
-
-function calculateAge(){
-
-let d=document.getElementById('date').value;
-
-if(!d)return show('Select birth date');
-
-let b=new Date(d+'T00:00:00');
-let t=new Date();
-
-if(b>t)return show('Future date is not valid');
-
-let y=t.getFullYear()-b.getFullYear();
-let m=t.getMonth()-b.getMonth();
-let day=t.getDate()-b.getDate();
-
-if(day<0){
-m--;
-day+=new Date(t.getFullYear(),t.getMonth(),0).getDate();
-}
-
-if(m<0){
-y--;
-m+=12;
-}
-
-show(y+' years, '+m+' months, '+day+' days');
-
-}
-
-function percent(){
-
-let a=num('a');
-let b=num('b');
-
-if(!b)return show('Enter a valid total number');
-
-show('Percentage: '+(a/b*100).toFixed(2)+'%');
-
-}
-
-function gcd(a,b){
-return b===0?Math.abs(a):gcd(b,a%b);
-}
-
-function hcf(){
-
-let a=num('a');
-let b=num('b');
-
-if(!Number.isInteger(a)||!Number.isInteger(b))
-return show('Enter whole numbers');
-
-show('HCF = '+gcd(a,b));
-
-}
-
-function lcm(){
-
-let a=num('a');
-let b=num('b');
-
-if(!Number.isInteger(a)||!Number.isInteger(b))
-return show('Enter whole numbers');
-
-show('LCM = '+(a&&b?Math.abs(a*b)/gcd(a,b):0));
-
-}
-
-function bmi(){
-
-let w=num('a');
-let h=num('b')/100;
-
-if(w<=0||h<=0)
-return show('Enter valid weight and height');
-
-let v=w/(h*h);
-
-show('BMI: '+v.toFixed(2));
-
-}
-
-function gpa(){
-
-let a=num('a');
-
-if(a<0||a>5)
-return show('Enter GPA from 0 to 5');
-
-show('GPA: '+a.toFixed(2));
-
-}
-
-function calc(op){
-
-let a=num('a');
-let b=num('b');
-
-if(op==='/'&&b===0)
-return show('Cannot divide by zero');
-
-let v=op==='+'?a+b:
-op==='-'?a-b:
-op==='*'?a*b:a/b;
-
-show('Result: '+v);
-
-}
-
-function password(){
-
-let n=num('a');
-
-if(!Number.isInteger(n)||n<4||n>64)
-return show('Choose length between 4 and 64');
-
-let c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*';
-let p='';
-
-for(let i=0;i<n;i++){
-p+=c[Math.floor(Math.random()*c.length)];
-}
-
-result.innerHTML='';
-
-let wrap=document.createElement('div');
-wrap.className='result';
-
-let output=document.createElement('strong');
-output.textContent=p;
-
-let copy=document.createElement('button');
-copy.textContent='Copy Password';
-copy.onclick=()=>{
-navigator.clipboard.writeText(p);
-copy.textContent='Copied!';
-};
-
-wrap.append(output,document.createElement('br'),copy);
-result.appendChild(wrap);
-
-}
-
-function word(){
-
-let s=document.getElementById('a').value;
-
-show(
-'Words: '+(s.trim()?s.trim().split(/\s+/).length:0)+
-'<br>Characters: '+s.length
-);
-
-}
-
-function convert(){
-
-let v=num('a');
-
-show(v+' meters = '+(v*3.28084).toFixed(3)+' feet');
-
-}
-
-function dateDiff(){
-
-let a=document.getElementById('start').value;
-let b=document.getElementById('end').value;
-
-if(!a||!b)
-return show('Select both dates');
-
-let d=Math.abs(
-new Date(b+'T00:00:00')-
-new Date(a+'T00:00:00')
-);
-
-show('Difference: '+Math.round(d/86400000)+' days');
-
-}
-
-function makeQR(){
-
-let t=document.getElementById('qrtext').value.trim();
-
-if(!t)return show('Enter text or URL');
-
-let image=document.createElement('img');
-
-image.alt='Generated QR Code';
-image.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(t);
-
-let area=document.getElementById('qrimage');
-area.innerHTML='';
-area.appendChild(image);
-
-}
-
-function sci(x){
-
-let d=document.getElementById('display');
-
-if(x==='='){
-
-try{
-
-let s=d.value
-.replace(/π/g,'Math.PI')
-.replace(/sin\(/g,'Math.sin(')
-.replace(/cos\(/g,'Math.cos(')
-.replace(/tan\(/g,'Math.tan(')
-.replace(/log\(/g,'Math.log10(')
-.replace(/√\(/g,'Math.sqrt(');
-
-if(!/^[0-9+\-*/().\sA-Za-zPI]+$/.test(s))
-throw Error();
-
-let v=Function('"use strict";return ('+s+')')();
-
-d.value=Number.isFinite(v)?v:'Error';
-
-}catch(e){
-
-d.value='Error';
-
-}
-
-}else if(
-x==='sin'||x==='cos'||x==='tan'||x==='log'||x==='√'
-){
-
-d.value+=x+'(';
-
-}else if(x==='π'){
-
-d.value+='π';
-
-}else{
-
-d.value+=x;
-
-}
-
-}
-
-function closeTool(){
-box.style.display='none';
-}
-
 function searchTools(){
 
-let q=document.getElementById('search').value.toLowerCase();
+const query=document.getElementById('search').value.toLowerCase().trim();
 
-document.querySelectorAll('#toolGrid .card').forEach(c=>{
+const cards=document.querySelectorAll('#toolGrid .card');
 
-c.style.display=
-c.innerText.toLowerCase().includes(q)?'block':'none';
+let visibleCount=0;
+
+cards.forEach(card=>{
+
+const text=card.innerText.toLowerCase();
+
+if(text.includes(query)){
+card.style.display='block';
+visibleCount++;
+}else{
+card.style.display='none';
+}
 
 });
+
+document.getElementById('noResults').style.display=
+visibleCount===0?'block':'none';
 
 }
 
