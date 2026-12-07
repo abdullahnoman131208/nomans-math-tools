@@ -4,221 +4,595 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free online scientific calculator for trigonometry, logarithms, square roots, powers and basic calculations.">
-<title>Scientific Calculator - Free Online Calculator | Noman's Math Tools</title>
+
+<meta name="description" content="Use this free online scientific calculator for trigonometry, logarithms, square roots, powers, factorials and advanced mathematical calculations.">
+
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nomans-math-tools.pages.dev/scientific-calculator.html">
+
+<title>Scientific Calculator - Free Online Tool | Noman's Method</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#222;line-height:1.6}
-header{background:#4338ca;color:white;text-align:center;padding:25px 15px}
-header h1{margin:0;font-size:27px}
-.container{max-width:600px;margin:25px auto;padding:15px}
-.card,.info{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 15px #00000012}
-.display{width:100%;height:65px;text-align:right;font-size:25px;padding:12px;border:1px solid #ccc;border-radius:8px;margin-bottom:15px;background:#f9fafb;color:#222}
-.mode{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.mode select{padding:8px;border:1px solid #ccc;border-radius:6px;font-size:15px}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.keys button{padding:14px 3px;font-size:16px;font-weight:bold;border:0;border-radius:8px;background:#e5e7eb;color:#222;cursor:pointer}
-.keys button:hover{background:#d1d5db}
-.keys .operator{background:#e0e7ff;color:#3730a3}
-.keys .equal{background:#4338ca;color:white}
-.keys .clear{background:#fee2e2;color:#991b1b}
-.info{margin-top:20px}
-footer{text-align:center;padding:22px;color:#555}
-a{color:#4338ca}
-@media(max-width:380px){.keys button{font-size:14px;padding:12px 2px}}
+:root {
+    --primary: #123B65;
+    --secondary: #20A4A8;
+    --background: #F2F7FC;
+    --white: #FFFFFF;
+    --text: #18324D;
+    --muted: #64788D;
+    --border: #DCE8F1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 15px;
+    text-align: center;
+}
+
+.brand {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.tagline {
+    color: var(--muted);
+    margin: 5px 0 15px;
+    font-size: 14px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover,
+.footer-links a:hover {
+    color: var(--secondary);
+}
+
+.hero {
+    text-align: center;
+    padding: 35px 15px 10px;
+}
+
+.hero h1 {
+    color: var(--primary);
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.hero p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.container {
+    max-width: 650px;
+    margin: 25px auto 45px;
+    padding: 0 15px;
+}
+
+.card,
+.info {
+    background: var(--white);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(18, 59, 101, 0.06);
+}
+
+.card h2,
+.info h2 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+.display {
+    width: 100%;
+    height: 70px;
+    text-align: right;
+    font-size: 25px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 16px;
+    background: #F2F7FC;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.mode {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.mode label {
+    font-weight: bold;
+}
+
+.mode select {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+    color: var(--text);
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+}
+
+.keys button {
+    min-width: 0;
+    padding: 14px 3px;
+    font-size: 16px;
+    font-weight: bold;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #F2F7FC;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.keys button:hover {
+    background: #E1ECF5;
+}
+
+.keys .operator {
+    background: #E4F3F4;
+    color: var(--primary);
+    border-color: #C8E9E9;
+}
+
+.keys .operator:hover {
+    background: #D1EBEC;
+}
+
+.keys .equal {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.keys .equal:hover {
+    background: #0D2D4D;
+}
+
+.keys .clear {
+    background: #FCEBEC;
+    color: #A12B35;
+    border-color: #F3D0D3;
+}
+
+.keys .clear:hover {
+    background: #F8DADD;
+}
+
+.info {
+    margin-top: 20px;
+}
+
+.info ul {
+    padding-left: 22px;
+}
+
+.info li {
+    margin-bottom: 8px;
+    color: var(--muted);
+}
+
+.info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer h2 {
+    margin: 0 0 5px;
+    font-size: 23px;
+}
+
+footer p {
+    margin: 5px 0 15px;
+    color: #DCE8F1;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+footer hr {
+    max-width: 650px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin: 20px auto;
+}
+
+.copyright {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+@media(max-width: 480px) {
+    .brand {
+        font-size: 25px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .card,
+    .info {
+        padding: 17px;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    .keys {
+        gap: 7px;
+    }
+
+    .keys button {
+        font-size: 14px;
+        padding: 13px 2px;
+    }
+
+    .display {
+        font-size: 22px;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>Scientific Calculator</h1>
-<p>Advanced mathematical calculations online</p>
+    <a href="index.html" class="brand">Noman's Method</a>
+    <p class="tagline">Making Learning Simple and Accessible.</p>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">All Tools</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
 </header>
 
+<section class="hero">
+    <h1>Scientific Calculator</h1>
+    <p>Advanced mathematical calculations made simple.</p>
+</section>
+
 <main class="container">
-<div class="card">
-<h2>Scientific Calculator</h2>
 
-<div class="mode">
-<label for="angleMode">Angle:</label>
-<select id="angleMode">
-<option value="DEG">Degrees</option>
-<option value="RAD">Radians</option>
-</select>
-</div>
+    <div class="card">
 
-<input type="text" id="display" class="display" value="0" readonly aria-label="Calculator display">
+        <h2>Scientific Calculator</h2>
 
-<div class="keys">
-<button class="clear" onclick="clearDisplay()">AC</button>
-<button onclick="deleteLast()">DEL</button>
-<button class="operator" onclick="append('(')">(</button>
-<button class="operator" onclick="append(')')">)</button>
+        <div class="mode">
+            <label for="angleMode">Angle:</label>
 
-<button class="operator" onclick="append('sin(')">sin</button>
-<button class="operator" onclick="append('cos(')">cos</button>
-<button class="operator" onclick="append('tan(')">tan</button>
-<button class="operator" onclick="append('/')">÷</button>
+            <select id="angleMode">
+                <option value="DEG">Degrees</option>
+                <option value="RAD">Radians</option>
+            </select>
+        </div>
 
-<button class="operator" onclick="append('log(')">log</button>
-<button class="operator" onclick="append('ln(')">ln</button>
-<button class="operator" onclick="append('sqrt(')">√</button>
-<button class="operator" onclick="append('*')">×</button>
+        <input
+            type="text"
+            id="display"
+            class="display"
+            value="0"
+            readonly
+            aria-label="Calculator display"
+            aria-live="polite"
+        >
 
-<button class="operator" onclick="append('^')">xʸ</button>
-<button class="operator" onclick="append('!')">x!</button>
-<button class="operator" onclick="append('pi')">π</button>
-<button class="operator" onclick="append('-')">−</button>
+        <div class="keys">
 
-<button class="operator" onclick="append('exp(')">exp</button>
-<button class="operator" onclick="append('abs(')">|x|</button>
-<button class="operator" onclick="append('%')">%</button>
-<button class="operator" onclick="append('+')">+</button>
+            <button class="clear" onclick="clearDisplay()">AC</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="append('(')">(</button>
+            <button class="operator" onclick="append(')')">)</button>
 
-<button onclick="append('7')">7</button>
-<button onclick="append('8')">8</button>
-<button onclick="append('9')">9</button>
-<button class="operator" onclick="append('e')">e</button>
+            <button class="operator" onclick="append('sin(')">sin</button>
+            <button class="operator" onclick="append('cos(')">cos</button>
+            <button class="operator" onclick="append('tan(')">tan</button>
+            <button class="operator" onclick="append('/')">÷</button>
 
-<button onclick="append('4')">4</button>
-<button onclick="append('5')">5</button>
-<button onclick="append('6')">6</button>
-<button onclick="append('.')">.</button>
+            <button class="operator" onclick="append('log(')">log</button>
+            <button class="operator" onclick="append('ln(')">ln</button>
+            <button class="operator" onclick="append('sqrt(')">√</button>
+            <button class="operator" onclick="append('*')">×</button>
 
-<button onclick="append('1')">1</button>
-<button onclick="append('2')">2</button>
-<button onclick="append('3')">3</button>
-<button onclick="append('0')">0</button>
+            <button class="operator" onclick="append('^')">xʸ</button>
+            <button class="operator" onclick="append('!')">x!</button>
+            <button class="operator" onclick="append('pi')">π</button>
+            <button class="operator" onclick="append('-')">−</button>
 
-<button onclick="append('00')">00</button>
-<button class="clear" onclick="clearDisplay()">C</button>
-<button class="equal" style="grid-column:span 2" onclick="calculate()">=</button>
-</div>
-</div>
+            <button class="operator" onclick="append('exp(')">exp</button>
+            <button class="operator" onclick="append('abs(')">|x|</button>
+            <button class="operator" onclick="append('%')">%</button>
+            <button class="operator" onclick="append('+')">+</button>
 
-<div class="info">
-<h2>Scientific Calculator Functions</h2>
-<ul>
-<li>Trigonometry: sin, cos, tan</li>
-<li>Logarithms: log and ln</li>
-<li>Square root and powers</li>
-<li>Factorial and absolute value</li>
-<li>Constants: π and e</li>
-<li>Degree and radian modes</li>
-</ul>
-<p><strong>Note:</strong> Trigonometric calculations use the selected angle mode.</p>
-</div>
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button class="operator" onclick="append('e')">e</button>
 
-<p style="text-align:center;margin-top:20px">
-<a href="index.html">← Back to Home</a>
-</p>
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button onclick="append('.')">.</button>
+
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button onclick="append('0')">0</button>
+
+            <button onclick="append('00')">00</button>
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button class="equal" style="grid-column: span 2" onclick="calculate()">=</button>
+
+        </div>
+
+    </div>
+
+    <div class="info">
+
+        <h2>Scientific Calculator Functions</h2>
+
+        <ul>
+            <li>Trigonometry: sin, cos, tan</li>
+            <li>Logarithms: log and ln</li>
+            <li>Square root and powers</li>
+            <li>Factorial and absolute value</li>
+            <li>Constants: π and e</li>
+            <li>Degree and radian modes</li>
+        </ul>
+
+        <p>
+            <strong>Note:</strong> Trigonometric calculations use
+            the selected angle mode. Factorials are supported
+            for non-negative integers up to 170.
+        </p>
+
+    </div>
+
 </main>
 
 <footer>
-<p>© 2026 Noman's Math Tools. All rights reserved.</p>
+    <h2>Noman's Method</h2>
+    <p>Making Learning Simple and Accessible.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        &copy; 2026 Noman's Method. All Rights Reserved.
+    </p>
 </footer>
 
 <script>
-const display=document.getElementById("display");
-let expression="0";
-let finished=false;
+const display = document.getElementById("display");
 
-function update(){
-  display.value=expression;
+let expression = "0";
+let finished = false;
+
+function update() {
+    display.value = expression;
 }
 
-function append(value){
-  if(expression==="Error" || finished){
-    if(/[0-9.]/.test(value) && value.length===1){
-      expression=value;
-    }else{
-      expression=value;
-    }
-    finished=false;
-  }else if(expression==="0" && /^[0-9.]$/.test(value)){
-    expression=value;
-  }else{
-    expression+=value;
-  }
-  update();
-}
+function append(value) {
 
-function clearDisplay(){
-  expression="0";
-  finished=false;
-  update();
-}
-
-function deleteLast(){
-  if(expression==="Error" || finished){
-    clearDisplay();
-    return;
-  }
-  expression=expression.slice(0,-1);
-  if(expression==="") expression="0";
-  update();
-}
-
-function factorial(n){
-  if(!Number.isInteger(n)||n<0||n>170) throw Error("Invalid factorial");
-  let result=1;
-  for(let i=2;i<=n;i++) result*=i;
-  return result;
-}
-
-function calculate(){
-  try{
-    if(expression==="Error") return;
-
-    let exp=expression.replace(/\s/g,"");
-
-    if(!/^[0-9+\-*/().%^!a-zA-Z]+$/.test(exp)){
-      throw Error("Invalid");
+    if (expression === "Error") {
+        expression = "0";
+        finished = false;
     }
 
-    const mode=document.getElementById("angleMode").value;
+    if (finished) {
 
-    exp=exp.replace(/\bpi\b/g,"Math.PI")
-           .replace(/\be\b/g,"Math.E")
-           .replace(/\bsin\(/g,"sinFn(")
-           .replace(/\bcos\(/g,"cosFn(")
-           .replace(/\btan\(/g,"tanFn(")
-           .replace(/\blog\(/g,"Math.log10(")
-           .replace(/\bln\(/g,"Math.log(")
-           .replace(/\bsqrt\(/g,"Math.sqrt(")
-           .replace(/\bexp\(/g,"Math.exp(")
-           .replace(/\babs\(/g,"Math.abs(")
-           .replace(/\^/g,"**");
+        if (/^[0-9.]$/.test(value) || value === "00") {
+            expression = value;
+        } else {
+            expression += value;
+        }
 
-    exp=exp.replace(/(\d+(?:\.\d+)?|Math\.PI|Math\.E|\([^()]*\))!/g,"factorial($1)");
-    exp=exp.replace(/(\d+(?:\.\d+)?|Math\.PI|Math\.E|\))%/g,"($1/100)");
+        finished = false;
 
-    const sinFn=x=>Math.sin(mode==="DEG"?x*Math.PI/180:x);
-    const cosFn=x=>Math.cos(mode==="DEG"?x*Math.PI/180:x);
-    const tanFn=x=>{
-      const angle=mode==="DEG"?x*Math.PI/180:x;
-      if(Math.abs(Math.cos(angle))<1e-12) throw Error("Undefined");
-      return Math.tan(angle);
-    };
+    } else if (expression === "0" && /^[0-9.]$/.test(value)) {
 
-    const value=Function(
-      "Math","factorial","sinFn","cosFn","tanFn",
-      '"use strict";return ('+exp+')'
-    )(Math,factorial,sinFn,cosFn,tanFn);
+        expression = value;
 
-    if(typeof value!=="number"||!Number.isFinite(value)){
-      throw Error("Invalid");
+    } else {
+
+        expression += value;
     }
 
-    expression=String(Number(value.toPrecision(12)));
-    finished=true;
     update();
-  }catch(error){
-    expression="Error";
-    finished=true;
+}
+
+function clearDisplay() {
+    expression = "0";
+    finished = false;
     update();
-  }
+}
+
+function deleteLast() {
+
+    if (expression === "Error" || finished) {
+        clearDisplay();
+        return;
+    }
+
+    expression = expression.slice(0, -1);
+
+    if (expression === "") {
+        expression = "0";
+    }
+
+    update();
+}
+
+function factorial(n) {
+
+    if (!Number.isInteger(n) || n < 0 || n > 170) {
+        throw Error("Invalid factorial");
+    }
+
+    let result = 1;
+
+    for (let i = 2; i <= n; i++) {
+        result *= i;
+    }
+
+    return result;
+}
+
+function calculate() {
+
+    try {
+
+        if (expression === "Error") {
+            return;
+        }
+
+        let exp = expression.replace(/\s/g, "");
+
+        if (!/^[0-9+\-*/().%^!a-zA-Z]+$/.test(exp)) {
+            throw Error("Invalid expression");
+        }
+
+        const mode = document.getElementById("angleMode").value;
+
+        exp = exp.replace(/\bpi\b/g, "Math.PI")
+                 .replace(/\be\b/g, "Math.E")
+                 .replace(/\bsin\(/g, "sinFn(")
+                 .replace(/\bcos\(/g, "cosFn(")
+                 .replace(/\btan\(/g, "tanFn(")
+                 .replace(/\blog\(/g, "Math.log10(")
+                 .replace(/\bln\(/g, "Math.log(")
+                 .replace(/\bsqrt\(/g, "Math.sqrt(")
+                 .replace(/\bexp\(/g, "Math.exp(")
+                 .replace(/\babs\(/g, "Math.abs(")
+                 .replace(/\^/g, "**");
+
+        exp = exp.replace(
+            /(\d+(?:\.\d+)?|Math\.PI|Math\.E|\([^()]*\))!/g,
+            "factorial($1)"
+        );
+
+        exp = exp.replace(
+            /(\d+(?:\.\d+)?|Math\.PI|Math\.E|\))%/g,
+            "($1/100)"
+        );
+
+        const sinFn = x =>
+            Math.sin(mode === "DEG" ? x * Math.PI / 180 : x);
+
+        const cosFn = x =>
+            Math.cos(mode === "DEG" ? x * Math.PI / 180 : x);
+
+        const tanFn = x => {
+
+            const angle = mode === "DEG"
+                ? x * Math.PI / 180
+                : x;
+
+            if (Math.abs(Math.cos(angle)) < 1e-12) {
+                throw Error("Undefined");
+            }
+
+            return Math.tan(angle);
+        };
+
+        const value = Function(
+            "Math",
+            "factorial",
+            "sinFn",
+            "cosFn",
+            "tanFn",
+            '"use strict"; return (' + exp + ')'
+        )(
+            Math,
+            factorial,
+            sinFn,
+            cosFn,
+            tanFn
+        );
+
+        if (typeof value !== "number" || !Number.isFinite(value)) {
+            throw Error("Invalid result");
+        }
+
+        expression = String(Number(value.toPrecision(12)));
+
+        finished = true;
+        update();
+
+    } catch (error) {
+
+        expression = "Error";
+        finished = true;
+        update();
+    }
 }
 </script>
 
