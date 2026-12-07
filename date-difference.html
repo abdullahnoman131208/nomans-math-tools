@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Calculate the difference between two dates in days, weeks, months and years for free with Noman's Date Difference Calculator.">
+<title>Date Difference Calculator | Noman's Math Tools</title>
+<link rel="canonical" href="https://nomans-math-tools.pages.dev/date-difference.html">
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f5fb;color:#222;line-height:1.6}
+header{background:#5636b5;color:white;text-align:center;padding:25px 15px}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0}
+.container{max-width:650px;margin:30px auto;padding:20px}
+.card{background:white;padding:25px;border-radius:14px;box-shadow:0 3px 15px #00000012}
+label{display:block;font-weight:bold;margin:18px 0 7px}
+input[type="date"]{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;font-size:16px}
+button{background:#5636b5;color:white;border:0;padding:13px 20px;border-radius:7px;font-size:16px;cursor:pointer;margin-top:20px;width:100%}
+button:hover{background:#40258f}
+.result{background:#f0edff;margin-top:20px;padding:20px;border-radius:10px;display:none}
+.result h3{color:#5636b5;margin-top:0}
+.result p{margin:10px 0;font-size:17px}
+#message{color:#c0392b;text-align:center}
+footer{text-align:center;padding:20px;color:#666;font-size:14px}
+footer a{color:#5636b5;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Date Difference Calculator</h1>
+<p>Calculate the time between two dates easily</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>Calculate Date Difference</h2>
+<p>Select a start date and an end date.</p>
+
+<label for="startDate">Start Date</label>
+<input type="date" id="startDate">
+
+<label for="endDate">End Date</label>
+<input type="date" id="endDate">
+
+<button onclick="calculateDifference()">Calculate Difference</button>
+
+<p id="message"></p>
+
+<div class="result" id="result">
+<h3>Calculation Result</h3>
+<p><strong>Total Days:</strong> <span id="days"></span></p>
+<p><strong>Total Weeks:</strong> <span id="weeks"></span></p>
+<p><strong>Calendar Difference:</strong> <span id="calendar"></span></p>
+<p><strong>Approximate Months:</strong> <span id="months"></span></p>
+<p><strong>Approximate Years:</strong> <span id="years"></span></p>
+</div>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Noman's Math Tools</p>
+<a href="index.html">Home</a> |
+<a href="about.html">About</a> |
+<a href="contact.html">Contact</a>
+</footer>
+
+<script>
+function parseDate(value){
+ const parts=value.split("-").map(Number);
+ return new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+}
+
+function calculateDifference(){
+ const startValue=document.getElementById("startDate").value;
+ const endValue=document.getElementById("endDate").value;
+ const message=document.getElementById("message");
+ const result=document.getElementById("result");
+
+ message.textContent="";
+ result.style.display="none";
+
+ if(!startValue||!endValue){
+   message.textContent="Please select both dates.";
+   return;
+ }
+
+ let start=parseDate(startValue);
+ let end=parseDate(endValue);
+
+ if(start>end){
+   [start,end]=[end,start];
+ }
+
+ const msPerDay=86400000;
+ const totalDays=Math.round((end-start)/msPerDay);
+
+ const years=end.getUTCFullYear()-start.getUTCFullYear();
+ let months=end.getUTCMonth()-start.getUTCMonth();
+ let days=end.getUTCDate()-start.getUTCDate();
+
+ if(days<0){
+   months--;
+   const previousMonth=new Date(Date.UTC(
+     end.getUTCFullYear(),
+     end.getUTCMonth(),
+     0
+   ));
+   days+=previousMonth.getUTCDate();
+ }
+
+ let calendarYears=years;
+ if(months<0){
+   calendarYears--;
+   months+=12;
+ }
+
+ document.getElementById("days").textContent=totalDays.toLocaleString();
+ document.getElementById("weeks").textContent=(totalDays/7).toFixed(2);
+ document.getElementById("calendar").textContent=
+   calendarYears+" years, "+months+" months, "+days+" days";
+ document.getElementById("months").textContent=(totalDays/30.4375).toFixed(2);
+ document.getElementById("years").textContent=(totalDays/365.25).toFixed(2);
+
+ result.style.display="block";
+}
+</script>
+
+</body>
+</html>
