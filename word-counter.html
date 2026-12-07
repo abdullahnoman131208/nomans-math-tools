@@ -4,130 +4,434 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Count words, characters, sentences and paragraphs online for free with Noman's Word Counter.">
-<title>Word Counter | Noman's Math Tools</title>
+
+<meta name="description" content="Count words, characters, sentences, paragraphs and reading time instantly with this free online word counter by Noman's Method.">
+
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nomans-math-tools.pages.dev/word-counter.html">
+
+<title>Word Counter - Free Online Tool | Noman's Method</title>
+
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;margin:0;background:#f4f5fb;color:#222;line-height:1.6}
-header{background:#5636b5;color:white;text-align:center;padding:25px 15px}
-header h1{margin:0;font-size:27px}
-header p{margin:7px 0 0}
-.container{max-width:750px;margin:30px auto;padding:20px}
-.card{background:white;padding:25px;border-radius:14px;box-shadow:0 3px 15px #00000012}
-textarea{width:100%;height:230px;padding:15px;border:1px solid #ccc;border-radius:8px;font-size:16px;resize:vertical;line-height:1.6}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
-.stat{background:#f0edff;padding:18px 10px;text-align:center;border-radius:9px}
-.stat h3{font-size:25px;color:#5636b5;margin:0}
-.stat p{margin:5px 0 0;color:#555}
-button{background:#5636b5;color:white;border:0;padding:12px 20px;border-radius:7px;font-size:16px;cursor:pointer;margin-top:15px}
-button:hover{background:#40258f}
-.clear{background:#777;margin-left:8px}
-footer{text-align:center;padding:20px;color:#666;font-size:14px}
-footer a{color:#5636b5;text-decoration:none}
-@media(min-width:550px){.stats{grid-template-columns:repeat(4,1fr)}}
+:root {
+    --primary: #123B65;
+    --secondary: #20A4A8;
+    --background: #F2F7FC;
+    --white: #FFFFFF;
+    --text: #18324D;
+    --muted: #64788D;
+    --border: #DCE8F1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 15px;
+    text-align: center;
+}
+
+.brand {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.tagline {
+    color: var(--muted);
+    margin: 5px 0 15px;
+    font-size: 14px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover,
+.footer-links a:hover {
+    color: var(--secondary);
+}
+
+.hero {
+    text-align: center;
+    padding: 35px 15px 10px;
+}
+
+.hero h1 {
+    color: var(--primary);
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.hero p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.container {
+    max-width: 850px;
+    margin: 25px auto 45px;
+    padding: 0 15px;
+}
+
+.card {
+    background: var(--white);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(18, 59, 101, 0.06);
+}
+
+.card h2 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+textarea {
+    width: 100%;
+    min-height: 230px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    color: var(--text);
+}
+
+textarea:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(32, 164, 168, 0.12);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.stat {
+    background: #F2F7FC;
+    border: 1px solid var(--border);
+    padding: 17px 10px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.stat h3 {
+    font-size: 26px;
+    color: var(--primary);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.stat p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0D2D4D;
+}
+
+.clear {
+    background: var(--secondary);
+}
+
+.clear:hover {
+    background: #16888C;
+}
+
+.info {
+    margin-top: 25px;
+    padding: 18px;
+    background: #F2F7FC;
+    border-left: 4px solid var(--secondary);
+    border-radius: 8px;
+}
+
+.info h3 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+.info p {
+    color: var(--muted);
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer h2 {
+    margin: 0 0 5px;
+    font-size: 23px;
+}
+
+footer p {
+    margin: 5px 0 15px;
+    color: #DCE8F1;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+footer hr {
+    max-width: 650px;
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin: 20px auto;
+}
+
+.copyright {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+@media (min-width: 550px) {
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .brand {
+        font-size: 25px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    nav {
+        gap: 13px;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>Word Counter</h1>
-<p>Count words, characters and paragraphs instantly</p>
+    <a href="index.html" class="brand">Noman's Method</a>
+    <p class="tagline">Making Learning Simple and Accessible.</p>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">All Tools</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
 </header>
 
-<div class="container">
-<div class="card">
-<h2>Online Word Counter</h2>
-<p>Type or paste your text in the box below.</p>
+<section class="hero">
+    <h1>Online Word Counter</h1>
+    <p>Count words, characters and reading time instantly.</p>
+</section>
 
-<textarea id="textInput" placeholder="Start typing or paste your text here..." oninput="countText()"></textarea>
+<main class="container">
 
-<div class="stats">
-<div class="stat">
-<h3 id="words">0</h3>
-<p>Words</p>
-</div>
-<div class="stat">
-<h3 id="characters">0</h3>
-<p>Characters</p>
-</div>
-<div class="stat">
-<h3 id="noSpaces">0</h3>
-<p>Without Spaces</p>
-</div>
-<div class="stat">
-<h3 id="sentences">0</h3>
-<p>Sentences</p>
-</div>
-<div class="stat">
-<h3 id="paragraphs">0</h3>
-<p>Paragraphs</p>
-</div>
-<div class="stat">
-<h3 id="lines">0</h3>
-<p>Lines</p>
-</div>
-<div class="stat">
-<h3 id="reading">0</h3>
-<p>Reading Time (min)</p>
-</div>
-<div class="stat">
-<h3 id="speaking">0</h3>
-<p>Speaking Time (min)</p>
-</div>
-</div>
+    <div class="card">
 
-<button onclick="countText()">Count Text</button>
-<button class="clear" onclick="clearText()">Clear</button>
-</div>
-</div>
+        <h2>Word Counter Tool</h2>
+
+        <p>Type or paste your text in the box below to calculate its statistics.</p>
+
+        <textarea
+            id="textInput"
+            placeholder="Start typing or paste your text here..."
+            oninput="countText()"
+        ></textarea>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3 id="words">0</h3>
+                <p>Words</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="characters">0</h3>
+                <p>Characters</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="noSpaces">0</h3>
+                <p>Without Spaces</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="sentences">0</h3>
+                <p>Sentences</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="paragraphs">0</h3>
+                <p>Paragraphs</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="lines">0</h3>
+                <p>Lines</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="reading">0</h3>
+                <p>Reading Time (min)</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="speaking">0</h3>
+                <p>Speaking Time (min)</p>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button onclick="countText()">Count Text</button>
+            <button class="clear" onclick="clearText()">Clear</button>
+        </div>
+
+        <div class="info">
+            <h3>About Word Counter</h3>
+            <p>
+                This free online word counter helps you count words,
+                characters, sentences, paragraphs and lines.
+                It also estimates reading and speaking time.
+                Your text is processed directly in your browser.
+            </p>
+        </div>
+
+    </div>
+
+</main>
 
 <footer>
-<p>© 2026 Noman's Math Tools</p>
-<a href="index.html">Home</a> |
-<a href="about.html">About</a> |
-<a href="contact.html">Contact</a>
+    <h2>Noman's Method</h2>
+    <p>Making Learning Simple and Accessible.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        &copy; 2026 Noman's Method. All Rights Reserved.
+    </p>
 </footer>
 
 <script>
-function countText(){
- const text=document.getElementById("textInput").value;
+function countText() {
 
- const words=text.trim()
-   ? text.trim().split(/\s+/u).length
-   : 0;
+    const text = document.getElementById("textInput").value;
 
- const characters=[...text].length;
- const noSpaces=[...text.replace(/\s/g,"")].length;
+    const words = text.trim()
+        ? text.trim().split(/\s+/u).length
+        : 0;
 
- const sentences=text.trim()
-   ? (text.match(/[.!?।]+(?=\s|$)/g)||[]).length
-   : 0;
+    const characters = [...text].length;
 
- const paragraphs=text.trim()
-   ? text.trim().split(/\n\s*\n/).filter(p=>p.trim()).length
-   : 0;
+    const noSpaces = [...text.replace(/\s/g, "")].length;
 
- const lines=text.length
-   ? text.split(/\n/).length
-   : 0;
+    const sentences = text.trim()
+        ? (text.match(/[.!?।]+(?=\s|$)/g) || []).length
+        : 0;
 
- const reading=Math.ceil(words/200);
- const speaking=Math.ceil(words/130);
+    const paragraphs = text.trim()
+        ? text.trim().split(/\n\s*\n/).filter(p => p.trim()).length
+        : 0;
 
- document.getElementById("words").textContent=words;
- document.getElementById("characters").textContent=characters;
- document.getElementById("noSpaces").textContent=noSpaces;
- document.getElementById("sentences").textContent=sentences;
- document.getElementById("paragraphs").textContent=paragraphs;
- document.getElementById("lines").textContent=lines;
- document.getElementById("reading").textContent=reading;
- document.getElementById("speaking").textContent=speaking;
+    const lines = text.length
+        ? text.split(/\n/).length
+        : 0;
+
+    const reading = Math.ceil(words / 200);
+
+    const speaking = Math.ceil(words / 130);
+
+    document.getElementById("words").textContent = words;
+    document.getElementById("characters").textContent = characters;
+    document.getElementById("noSpaces").textContent = noSpaces;
+    document.getElementById("sentences").textContent = sentences;
+    document.getElementById("paragraphs").textContent = paragraphs;
+    document.getElementById("lines").textContent = lines;
+    document.getElementById("reading").textContent = reading;
+    document.getElementById("speaking").textContent = speaking;
 }
 
-function clearText(){
- document.getElementById("textInput").value="";
- countText();
+function clearText() {
+    document.getElementById("textInput").value = "";
+    countText();
 }
 </script>
 
