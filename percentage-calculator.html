@@ -5,180 +5,447 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Percentage Calculator - Free Online Calculator | Noman's Math Tools</title>
-<meta name="description" content="Calculate percentages easily with this free online percentage calculator. Find percentage, percentage of a number, increase and decrease.">
+<title>Percentage Calculator - Free Online Calculator | Noman's Method</title>
+
+<meta name="description" content="Calculate percentages easily with Noman's Method free online percentage calculator. Find percentage, percentage of a number, increase and decrease.">
+<meta name="keywords" content="percentage calculator, percentage increase calculator, percentage decrease calculator, calculate percentage">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nomans-math-tools.pages.dev/percentage-calculator.html">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f6ff;color:#252544;line-height:1.7}
-header{background:linear-gradient(120deg,#4932b4,#8663ed);color:white;text-align:center;padding:30px 15px}
-header h1{font-size:27px}
-nav{background:white;padding:14px;text-align:center;box-shadow:0 2px 8px #ddd}
-nav a{color:#5940c5;text-decoration:none;margin:0 9px;font-weight:bold;font-size:14px}
-.container{max-width:750px;margin:30px auto;padding:15px}
-.card{background:white;padding:25px;border-radius:14px;box-shadow:0 3px 14px #ddd;margin-bottom:22px}
-h2{color:#5036b7;margin-bottom:15px}
-h3{color:#5036b7;margin:15px 0 8px}
-label{display:block;font-weight:bold;margin:13px 0 6px}
-input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{width:100%;padding:13px;margin-top:15px;background:#6545db;color:white;border:0;border-radius:8px;font-size:16px;cursor:pointer}
-button:hover{background:#4932b4}
-.result{display:none;margin-top:15px;padding:15px;background:#f0edff;border-radius:10px;font-weight:bold;color:#5036b7}
-footer{background:#252044;color:white;text-align:center;padding:25px 10px;margin-top:35px}
-footer a{color:white;margin:5px;text-decoration:none}
-@media(max-width:480px){header h1{font-size:23px}.card{padding:18px}}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F2F7FC;
+    color: #18324D;
+    line-height: 1.7;
+}
+
+header {
+    background: #123B65;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+.brand {
+    color: white;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+header p {
+    margin-top: 5px;
+    color: #DCE8F1;
+}
+
+nav {
+    background: white;
+    padding: 14px 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(18,59,101,0.08);
+}
+
+nav a {
+    color: #123B65;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #20A4A8;
+}
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.page-intro {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.page-intro h1 {
+    color: #123B65;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.page-intro p {
+    color: #64788D;
+}
+
+.card {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #DCE8F1;
+    box-shadow: 0 3px 14px rgba(18,59,101,0.06);
+    margin-bottom: 22px;
+}
+
+h2 {
+    color: #123B65;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DCE8F1;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #18324D;
+    background: white;
+}
+
+input:focus {
+    outline: 2px solid #20A4A8;
+    border-color: #20A4A8;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 17px;
+    background: #20A4A8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #16888C;
+}
+
+.result {
+    display: none;
+    margin-top: 17px;
+    padding: 16px;
+    background: #EAF7F7;
+    border: 1px solid #BDE4E3;
+    border-radius: 10px;
+    font-weight: bold;
+    color: #123B65;
+    overflow-wrap: anywhere;
+}
+
+.formula {
+    background: #F2F7FC;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin: 12px 0;
+    border-left: 4px solid #20A4A8;
+    overflow-wrap: anywhere;
+}
+
+ol {
+    padding-left: 22px;
+}
+
+ol li {
+    margin-bottom: 7px;
+}
+
+footer {
+    background: #123B65;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 35px;
+}
+
+footer h2 {
+    color: white;
+    margin-bottom: 5px;
+}
+
+footer p {
+    color: #DCE8F1;
+}
+
+.footer-links {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #20A4A8;
+}
+
+footer hr {
+    border: 0;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin: 18px 0;
+}
+
+.copyright {
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    .brand {
+        font-size: 23px;
+    }
+
+    .page-intro h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 19px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 7px;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>Percentage Calculator</h1>
-<p>Calculate Percentages Quickly and Easily</p>
+    <a href="index.html" class="brand">Noman's Method</a>
+    <p>Making Learning Simple and Accessible.</p>
 </header>
 
 <nav>
-<a href="/">Home</a>
-<a href="/#tools">All Tools</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
+    <a href="index.html">Home</a>
+    <a href="index.html#tools">All Tools</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
 </nav>
 
 <main class="container">
 
-<section class="card">
-<h2>Percentage of a Number</h2>
-<p>Find a percentage of any number.</p>
+    <section class="page-intro">
+        <h1>Percentage Calculator</h1>
+        <p>Calculate percentages quickly and easily.</p>
+    </section>
 
-<label for="percent1">Percentage (%)</label>
-<input type="number" id="percent1" placeholder="Example: 20">
+    <section class="card">
+        <h2>Percentage of a Number</h2>
+        <p>Find a percentage of any number.</p>
 
-<label for="number1">Number</label>
-<input type="number" id="number1" placeholder="Example: 500">
+        <label for="percent1">Percentage (%)</label>
+        <input type="number" id="percent1" placeholder="Example: 20" step="any">
 
-<button onclick="calculatePercentage()">Calculate</button>
-<div class="result" id="result1" aria-live="polite"></div>
-</section>
+        <label for="number1">Number</label>
+        <input type="number" id="number1" placeholder="Example: 500" step="any">
 
-<section class="card">
-<h2>What Percentage Is One Number of Another?</h2>
+        <button type="button" onclick="calculatePercentage()">Calculate</button>
 
-<label for="part">Part</label>
-<input type="number" id="part" placeholder="Example: 25">
+        <div class="result" id="result1" aria-live="polite"></div>
+    </section>
 
-<label for="whole">Whole</label>
-<input type="number" id="whole" placeholder="Example: 100">
+    <section class="card">
+        <h2>What Percentage Is One Number of Another?</h2>
+        <p>Find what percentage one number represents of another.</p>
 
-<button onclick="findPercentage()">Calculate</button>
-<div class="result" id="result2" aria-live="polite"></div>
-</section>
+        <label for="part">Part</label>
+        <input type="number" id="part" placeholder="Example: 25" step="any">
 
-<section class="card">
-<h2>Percentage Increase or Decrease</h2>
+        <label for="whole">Whole</label>
+        <input type="number" id="whole" placeholder="Example: 100" step="any">
 
-<label for="oldValue">Original Value</label>
-<input type="number" id="oldValue" placeholder="Example: 100">
+        <button type="button" onclick="findPercentage()">Calculate</button>
 
-<label for="newValue">New Value</label>
-<input type="number" id="newValue" placeholder="Example: 120">
+        <div class="result" id="result2" aria-live="polite"></div>
+    </section>
 
-<button onclick="calculateChange()">Calculate Change</button>
-<div class="result" id="result3" aria-live="polite"></div>
-</section>
+    <section class="card">
+        <h2>Percentage Increase or Decrease</h2>
+        <p>Calculate the percentage change between two values.</p>
 
-<section class="card">
-<h2>Percentage Formula</h2>
-<p>Percentage of a number = (Percentage ÷ 100) × Number</p>
-<p>Percentage = (Part ÷ Whole) × 100</p>
-<p>Percentage Change = ((New Value − Original Value) ÷ Original Value) × 100</p>
-</section>
+        <label for="oldValue">Original Value</label>
+        <input type="number" id="oldValue" placeholder="Example: 100" step="any">
 
-<section class="card">
-<h2>How to Use</h2>
-<ol style="padding-left:22px">
-<li>Choose the calculator you need.</li>
-<li>Enter the required numbers.</li>
-<li>Click the Calculate button.</li>
-<li>View your result instantly.</li>
-</ol>
-</section>
+        <label for="newValue">New Value</label>
+        <input type="number" id="newValue" placeholder="Example: 120" step="any">
+
+        <button type="button" onclick="calculateChange()">Calculate Change</button>
+
+        <div class="result" id="result3" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+        <h2>Percentage Formulas</h2>
+
+        <div class="formula">
+            <strong>1. Percentage of a Number</strong>
+            <p>(Percentage ÷ 100) × Number</p>
+        </div>
+
+        <div class="formula">
+            <strong>2. Find Percentage</strong>
+            <p>(Part ÷ Whole) × 100</p>
+        </div>
+
+        <div class="formula">
+            <strong>3. Percentage Change</strong>
+            <p>((New Value − Original Value) ÷ |Original Value|) × 100</p>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>How to Use</h2>
+
+        <ol>
+            <li>Choose the calculator you need.</li>
+            <li>Enter the required numbers.</li>
+            <li>Click the Calculate button.</li>
+            <li>View your result instantly.</li>
+        </ol>
+    </section>
 
 </main>
 
 <footer>
-<h3 style="color:white">Noman's Math Tools</h3>
-<p>Free Online Math Calculators & Student Tools</p>
-<p>
-<a href="/">Home</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="terms.html">Terms</a>
-</p>
-<p>© 2026 Noman's Math Tools. All Rights Reserved.</p>
+    <h2>Noman's Method</h2>
+    <p>Making Learning Simple and Accessible.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        &copy; 2026 Noman's Method. All Rights Reserved.
+    </p>
 </footer>
 
 <script>
-function getNumber(id){
-return Number(document.getElementById(id).value);
+function getNumber(id) {
+    return Number(document.getElementById(id).value);
 }
 
-function showResult(id,message){
-const box=document.getElementById(id);
-box.style.display="block";
-box.textContent=message;
+function showResult(id, message) {
+    const box = document.getElementById(id);
+    box.style.display = "block";
+    box.textContent = message;
 }
 
-function calculatePercentage(){
-const p=getNumber("percent1");
-const n=getNumber("number1");
-
-if(document.getElementById("percent1").value==="" ||
-document.getElementById("number1").value===""){
-showResult("result1","Please enter both values.");
-return;
+function hasValue(id) {
+    return document.getElementById(id).value.trim() !== "";
 }
 
-showResult("result1",p+"% of "+n+" = "+((p/100)*n));
+function calculatePercentage() {
+    if (!hasValue("percent1") || !hasValue("number1")) {
+        showResult("result1", "Please enter both values.");
+        return;
+    }
+
+    const p = getNumber("percent1");
+    const n = getNumber("number1");
+
+    if (!Number.isFinite(p) || !Number.isFinite(n)) {
+        showResult("result1", "Please enter valid numbers.");
+        return;
+    }
+
+    const answer = (p / 100) * n;
+
+    showResult(
+        "result1",
+        p + "% of " + n + " = " + answer
+    );
 }
 
-function findPercentage(){
-const part=getNumber("part");
-const whole=getNumber("whole");
+function findPercentage() {
+    if (!hasValue("part") || !hasValue("whole")) {
+        showResult("result2", "Please enter both values.");
+        return;
+    }
 
-if(document.getElementById("part").value==="" ||
-document.getElementById("whole").value===""){
-showResult("result2","Please enter both values.");
-return;
+    const part = getNumber("part");
+    const whole = getNumber("whole");
+
+    if (!Number.isFinite(part) || !Number.isFinite(whole)) {
+        showResult("result2", "Please enter valid numbers.");
+        return;
+    }
+
+    if (whole === 0) {
+        showResult("result2", "Whole cannot be zero.");
+        return;
+    }
+
+    const answer = (part / whole) * 100;
+
+    showResult(
+        "result2",
+        part + " is " + answer.toFixed(2) + "% of " + whole
+    );
 }
 
-if(whole===0){
-showResult("result2","Whole cannot be zero.");
-return;
-}
+function calculateChange() {
+    if (!hasValue("oldValue") || !hasValue("newValue")) {
+        showResult("result3", "Please enter both values.");
+        return;
+    }
 
-showResult("result2",(part/whole*100).toFixed(2)+"%");
-}
+    const oldV = getNumber("oldValue");
+    const newV = getNumber("newValue");
 
-function calculateChange(){
-const oldV=getNumber("oldValue");
-const newV=getNumber("newValue");
+    if (!Number.isFinite(oldV) || !Number.isFinite(newV)) {
+        showResult("result3", "Please enter valid numbers.");
+        return;
+    }
 
-if(document.getElementById("oldValue").value==="" ||
-document.getElementById("newValue").value===""){
-showResult("result3","Please enter both values.");
-return;
-}
+    if (oldV === 0) {
+        showResult("result3", "Original value cannot be zero.");
+        return;
+    }
 
-if(oldV===0){
-showResult("result3","Original value cannot be zero.");
-return;
-}
+    const change = ((newV - oldV) / Math.abs(oldV)) * 100;
 
-const change=((newV-oldV)/Math.abs(oldV))*100;
-const type=change>0?"Increase":change<0?"Decrease":"No Change";
+    const type = change > 0
+        ? "Increase"
+        : change < 0
+        ? "Decrease"
+        : "No Change";
 
-showResult("result3",type+": "+Math.abs(change).toFixed(2)+"%");
+    showResult(
+        "result3",
+        type + ": " + Math.abs(change).toFixed(2) + "%"
+    );
 }
 </script>
 
