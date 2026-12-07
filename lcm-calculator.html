@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Find the Least Common Multiple (LCM) of two or more numbers using this free online calculator.">
+<title>LCM Calculator - Free Online LCM Finder | Noman's Math Tools</title>
+<link rel="canonical" href="https://nomans-math-tools.pages.dev/lcm-calculator.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#222;line-height:1.6}
+header{background:#4338ca;color:white;text-align:center;padding:25px 15px}
+header h1{margin:0;font-size:27px}
+.container{max-width:650px;margin:25px auto;padding:15px}
+.card,.info{background:white;padding:25px;border-radius:14px;box-shadow:0 4px 15px #00000012}
+label{display:block;font-weight:bold;margin-bottom:8px}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:17px;margin-bottom:15px}
+button{width:100%;padding:13px;background:#4338ca;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#3730a3}
+#result{margin-top:20px;padding:15px;background:#eef2ff;border-radius:8px;display:none}
+.answer{font-size:25px;font-weight:bold;color:#3730a3}
+.info{margin-top:20px}
+footer{text-align:center;padding:22px;color:#555}
+a{color:#4338ca}
+</style>
+</head>
+<body>
+
+<header>
+<h1>LCM Calculator</h1>
+<p>Find the Least Common Multiple instantly</p>
+</header>
+
+<main class="container">
+<div class="card">
+<h2>Calculate LCM</h2>
+<label for="numbers">Enter two or more whole numbers</label>
+<input type="text" id="numbers" placeholder="Example: 12, 18, 24">
+<button onclick="calculateLCM()">Calculate LCM</button>
+<div id="result" aria-live="polite"></div>
+</div>
+
+<div class="info">
+<h2>What is LCM?</h2>
+<p>LCM (Least Common Multiple) is the smallest positive number that is exactly divisible by all the given numbers.</p>
+
+<h3>Example</h3>
+<p>Find the LCM of 12 and 18.</p>
+<p>Multiples of 12: 12, 24, 36, 48...</p>
+<p>Multiples of 18: 18, 36, 54...</p>
+<p><strong>LCM = 36</strong></p>
+
+<h3>How to use this calculator</h3>
+<ol>
+<li>Enter at least two whole numbers.</li>
+<li>Separate them using commas or spaces.</li>
+<li>Click Calculate LCM.</li>
+<li>View the result instantly.</li>
+</ol>
+</div>
+
+<p style="text-align:center;margin-top:20px">
+<a href="index.html">← Back to Home</a>
+</p>
+</main>
+
+<footer>
+<p>© 2026 Noman's Math Tools. All rights reserved.</p>
+</footer>
+
+<script>
+function gcd(a,b){
+  while(b!==0){
+    const temp=b;
+    b=a%b;
+    a=temp;
+  }
+  return Math.abs(a);
+}
+
+function calculateLCM(){
+  const input=document.getElementById("numbers").value.trim();
+  const result=document.getElementById("result");
+
+  if(!input){
+    result.style.display="block";
+    result.textContent="Please enter at least two numbers.";
+    return;
+  }
+
+  const parts=input.split(/[,\s]+/).filter(Boolean);
+
+  if(parts.length<2 || parts.some(n=>!/^\d+$/.test(n))){
+    result.style.display="block";
+    result.textContent="Please enter at least two valid whole numbers.";
+    return;
+  }
+
+  const numbers=parts.map(Number);
+
+  if(numbers.some(n=>!Number.isSafeInteger(n))){
+    result.style.display="block";
+    result.textContent="Please enter smaller whole numbers.";
+    return;
+  }
+
+  if(numbers.some(n=>n===0)){
+    result.style.display="block";
+    result.textContent="LCM is not defined when an input number is zero.";
+    return;
+  }
+
+  let answer=numbers[0];
+
+  for(let i=1;i<numbers.length;i++){
+    answer=(answer/gcd(answer,numbers[i]))*numbers[i];
+
+    if(!Number.isSafeInteger(answer)){
+      result.style.display="block";
+      result.textContent="The LCM is too large to calculate safely. Try smaller numbers.";
+      return;
+    }
+  }
+
+  result.style.display="block";
+  result.innerHTML=
+    "<div>Numbers: "+numbers.join(", ")+"</div>"+
+    "<div>Your LCM is:</div>"+
+    "<div class='answer'>"+answer+"</div>";
+}
+</script>
+
+</body>
+</html>
