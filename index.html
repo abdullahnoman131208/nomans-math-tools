@@ -4,284 +4,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Noman's Math Tools - Free Online Math & Student Calculators</title>
-
-<meta name="description" content="Use 13 free online math calculators and student tools at Noman's Math Tools. Calculate HCF, LCM, percentage, GPA, BMI, age, dates, generate QR codes and more.">
-
-<meta name="keywords" content="free math tools, online calculator, HCF calculator, LCM calculator, percentage calculator, GPA calculator, BMI calculator, scientific calculator, student tools, word counter, password generator">
-
-<meta name="author" content="Noman's Math Tools">
+<title>EduNex - Smart Tools for Smarter Learning</title>
+<meta name="description" content="EduNex offers free online math calculators, student tools and learning resources.">
+<meta name="keywords" content="EduNex, math tools, online calculator, student tools, GPA, HCF, LCM">
+<meta name="author" content="EduNex">
 <meta name="robots" content="index, follow">
-
 <link rel="canonical" href="https://nomans-math-tools.pages.dev/">
-
-<meta property="og:title" content="Noman's Math Tools - Free Online Calculators">
-<meta property="og:description" content="Explore 13 free math calculators and useful student tools for everyday learning.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://nomans-math-tools.pages.dev/">
-
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Noman's Math Tools">
-<meta name="twitter:description" content="Free online math and student calculators.">
+<meta name="theme-color" content="#080d20">
 
 <style>
-*{
-box-sizing:border-box;
-margin:0;
-padding:0;
+:root{
+--bg:#080d20;
+--card:#111d39;
+--purple:#9167ff;
+--cyan:#36d9e8;
+--white:#f5f7ff;
+--muted:#a8b3cc;
+--border:rgba(255,255,255,.09);
 }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1150px;margin:auto}
 
-html{
-scroll-behavior:smooth;
+/* Header */
+header{position:sticky;top:0;z-index:1000;background:rgba(8,13,32,.95);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.navbar{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:9px;font-size:27px;font-weight:800;letter-spacing:-1px;white-space:nowrap}
+.logo-icon{width:39px;height:39px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan))}
+.logo-icon svg{width:27px;height:27px}
+.logo-name{color:white}
+.logo-name span{color:var(--cyan)}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:600;transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:none;border:none;color:white;font-size:27px;cursor:pointer}
+
+/* Hero */
+.hero{padding:95px 0 85px;text-align:center;background:radial-gradient(ellipse at 20% 20%,rgba(145,103,255,.18),transparent 40%),radial-gradient(ellipse at 80% 70%,rgba(54,217,232,.12),transparent 40%)}
+.hero-content{max-width:850px;margin:auto}
+.hero-badge{display:inline-block;padding:7px 17px;border:1px solid rgba(54,217,232,.3);border-radius:30px;background:rgba(54,217,232,.07);color:var(--cyan);font-size:13px;font-weight:700;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.12;letter-spacing:-2px;margin-bottom:20px}
+.hero h1 span{background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:650px;margin:0 auto 30px;color:var(--muted);font-size:17px}
+.hero-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;padding:13px 25px;border-radius:10px;font-weight:700;transition:.3s}
+.btn-primary{color:#071222;background:linear-gradient(100deg,var(--cyan),#8e9cff)}
+.btn-secondary{border:1px solid var(--border);background:rgba(255,255,255,.04)}
+.btn:hover{transform:translateY(-3px)}
+
+/* Sections */
+section{padding:75px 0}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading h2{font-size:clamp(27px,4vw,38px);margin-bottom:10px}
+.section-heading h2 span{color:var(--cyan)}
+.section-heading p{color:var(--muted);font-size:15px}
+
+/* Tools */
+.tools-section{background:linear-gradient(180deg,#0b1228,#0a1023)}
+.search-box{max-width:600px;margin:0 auto 28px;position:relative}
+.search-box input{width:100%;padding:17px 20px 17px 48px;border:1px solid var(--border);border-radius:13px;outline:none;background:var(--card);color:white;font-size:15px}
+.search-box input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(54,217,232,.1)}
+.search-icon{position:absolute;left:17px;top:13px;font-size:20px}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.filter-btn{padding:9px 17px;border-radius:30px;border:1px solid var(--border);color:var(--muted);background:var(--card);cursor:pointer;font-size:13px;font-weight:600;transition:.3s}
+.filter-btn:hover,.filter-btn.active{background:linear-gradient(100deg,var(--purple),#586bdb);color:white;border-color:transparent}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:19px}
+.tool-card{display:block;padding:23px 19px;min-height:185px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(145deg,#14213f,#101a32);transition:.3s}
+.tool-card:hover{transform:translateY(-6px);border-color:rgba(54,217,232,.55);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.tool-icon{width:48px;height:48px;display:flex;justify-content:center;align-items:center;border-radius:13px;background:rgba(145,103,255,.15);font-size:25px;margin-bottom:15px}
+.tool-card h3{font-size:17px;margin-bottom:7px}
+.tool-card p{font-size:13px;color:var(--muted)}
+.tool-arrow{display:block;color:var(--cyan);font-size:13px;font-weight:700;margin-top:12px}
+.no-results{display:none;text-align:center;color:var(--muted);padding:30px;grid-column:1/-1}
+
+/* Features */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature-card{padding:28px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.feature-icon{font-size:30px;margin-bottom:13px}
+.feature-card h3{margin-bottom:9px;font-size:19px}
+.feature-card p{color:var(--muted);font-size:14px}
+
+/* Guides */
+.guides-section{background:#0c142b}
+.guides-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.guide-card{padding:25px;border-radius:15px;background:var(--card);border:1px solid var(--border);transition:.3s}
+.guide-card:hover{transform:translateY(-5px);border-color:var(--purple)}
+.guide-icon{font-size:30px;margin-bottom:12px}
+.guide-card h3{font-size:18px;margin-bottom:8px}
+.guide-card p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.guide-card a{color:var(--cyan);font-size:14px;font-weight:700}
+
+/* About */
+.about-box{max-width:850px;margin:auto;text-align:center;padding:40px 25px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(130deg,rgba(145,103,255,.10),rgba(54,217,232,.07))}
+.about-box p{color:var(--muted);margin:15px auto 23px;max-width:680px}
+
+/* Footer */
+footer{padding:48px 0 20px;background:#060a17;border-top:1px solid var(--border)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;padding-bottom:35px}
+.footer-about p{max-width:380px;color:var(--muted);font-size:14px;margin-top:14px}
+.footer-col h3{font-size:16px;margin-bottom:15px}
+.footer-col a{display:block;color:var(--muted);font-size:14px;margin-bottom:10px;transition:.3s}
+.footer-col a:hover{color:var(--cyan)}
+.copyright{text-align:center;border-top:1px solid var(--border);padding-top:20px;color:var(--muted);font-size:13px}
+
+/* Responsive */
+@media(max-width:900px){
+.tools-grid{grid-template-columns:repeat(2,1fr)}
+.features-grid,.guides-grid{grid-template-columns:repeat(2,1fr)}
 }
-
-body{
-font-family:Arial,sans-serif;
-background:#f5f6ff;
-color:#252544;
-line-height:1.6;
+@media(max-width:650px){
+.container{width:92%}
+.navbar{min-height:67px}
+.logo{font-size:24px}
+.logo-icon{width:35px;height:35px}
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:67px;left:0;width:100%;padding:20px 5%;background:#0b1329;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:17px}
+.nav-links.show{display:flex}
+.hero{padding:75px 0 65px}
+.hero h1{letter-spacing:-1px}
+.hero p{font-size:15px}
+section{padding:58px 0}
+.tools-grid{gap:12px}
+.tool-card{padding:17px 13px;min-height:175px}
+.tool-card h3{font-size:15px}
+.tool-card p{font-size:12px}
+.features-grid,.guides-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+.footer-about{grid-column:1/-1}
 }
-
-header{
-background:linear-gradient(120deg,#4932b4,#8663ed);
-color:white;
-text-align:center;
-padding:35px 15px;
-}
-
-header h1{
-font-size:29px;
-}
-
-header p{
-margin-top:9px;
-font-size:15px;
-}
-
-nav{
-background:white;
-padding:15px 10px;
-text-align:center;
-box-shadow:0 2px 8px #ddd;
-position:sticky;
-top:0;
-z-index:100;
-}
-
-nav a{
-color:#5940c5;
-text-decoration:none;
-margin:0 10px;
-font-size:14px;
-font-weight:bold;
-}
-
-nav a:hover{
-text-decoration:underline;
-}
-
-.hero{
-text-align:center;
-padding:45px 15px 30px;
-}
-
-.hero h2{
-font-size:27px;
-color:#4e35bb;
-}
-
-.hero p{
-margin:12px auto;
-color:#666;
-max-width:700px;
-}
-
-.search{
-display:block;
-width:90%;
-max-width:480px;
-margin:22px auto;
-padding:15px;
-border:1px solid #ddd;
-border-radius:10px;
-font-size:16px;
-outline:none;
-}
-
-.search:focus{
-border-color:#6545db;
-box-shadow:0 0 5px #b9a9f5;
-}
-
-.container{
-max-width:1050px;
-margin:auto;
-padding:15px;
-}
-
-.section-title{
-text-align:center;
-margin:25px 0;
-font-size:24px;
-color:#40318e;
-}
-
-.intro{
-max-width:850px;
-margin:15px auto 25px;
-line-height:1.8;
-color:#555;
-text-align:center;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-gap:17px;
-}
-
-.card{
-background:white;
-padding:22px 14px;
-border-radius:13px;
-text-align:center;
-box-shadow:0 3px 12px #ddd;
-cursor:pointer;
-transition:transform .2s,box-shadow .2s;
-text-decoration:none;
-color:inherit;
-display:block;
-}
-
-.card:hover{
-transform:translateY(-5px);
-box-shadow:0 6px 18px #ccc;
-}
-
-.card:active{
-transform:scale(.97);
-}
-
-.emoji{
-font-size:34px;
-}
-
-.card h3{
-font-size:16px;
-margin-top:10px;
-color:#40318e;
-}
-
-.card p{
-font-size:13px;
-color:#777;
-margin-top:6px;
-}
-
-.tool-count{
-text-align:center;
-color:#6545db;
-font-weight:bold;
-margin:10px 0 20px;
-}
-
-.info-section{
-background:white;
-border-radius:13px;
-padding:25px;
-margin:25px auto;
-box-shadow:0 3px 12px #ddd;
-}
-
-.info-section p{
-color:#555;
-line-height:1.9;
-text-align:center;
-}
-
-.no-results{
-display:none;
-text-align:center;
-padding:25px;
-color:#777;
-}
-
-footer{
-text-align:center;
-background:#252044;
-color:white;
-padding:30px 15px;
-margin-top:40px;
-}
-
-footer h3{
-font-size:21px;
-}
-
-footer p{
-font-size:13px;
-margin:10px;
-}
-
-footer a{
-color:white;
-text-decoration:none;
-margin:5px 7px;
-display:inline-block;
-}
-
-footer a:hover{
-text-decoration:underline;
-}
-
-.back-top{
-display:inline-block;
-margin-top:12px;
-color:#fff;
-text-decoration:underline;
-}
-
-@media(max-width:600px){
-
-header h1{
-font-size:24px;
-}
-
-.hero h2{
-font-size:23px;
-}
-
-nav{
-padding:12px 5px;
-}
-
-nav a{
-margin:5px 7px;
-font-size:13px;
-}
-
-.grid{
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
-}
-
-.card{
-padding:18px 9px;
-}
-
-.card h3{
-font-size:14px;
-}
-
-.card p{
-font-size:12px;
-}
-
-.section-title{
-font-size:21px;
-}
-
+@media(max-width:380px){
+.tools-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+.footer-about{grid-column:auto}
 }
 </style>
 </head>
@@ -289,254 +145,309 @@ font-size:21px;
 <body>
 
 <header>
-<h1>📚 Noman's Math Tools</h1>
-<p>Free Online Math Calculators & Student Tools</p>
+<div class="container navbar">
+<a href="index.html" class="logo">
+<span class="logo-icon">
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 17C17 13 25 16 32 23V52C25 45 17 42 7 46V17Z" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M57 17C47 13 39 16 32 23V52C39 45 47 42 57 46V17Z" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M32 23V52" stroke="#36D9E8" stroke-width="3"/>
+<path d="M21 10L32 5L43 10L32 16L21 10Z" fill="#36D9E8"/>
+<path d="M43 10V18" stroke="white" stroke-width="2.5"/>
+<circle cx="43" cy="20" r="2.5" fill="#36D9E8"/>
+</svg>
+</span>
+<span class="logo-name">Edu<span>Nex</span></span>
+</a>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+<nav class="nav-links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="#tools">Tools</a>
+<a href="#features">Features</a>
+<a href="#guides">Math Guides</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+</div>
 </header>
 
-<nav>
-<a href="/">Home</a>
-<a href="#tools">All Tools</a>
-<a href="#about">About Us</a>
-<a href="#guides">Math Guides</a>
-</nav>
-
-<main>
-
 <section class="hero">
-
-<h2>Free Online Math Tools for Students and Everyone</h2>
-
-<p>
-Welcome to Noman's Math Tools. Solve everyday mathematical
-problems easily with our free online calculators and educational tools.
-No registration required.
-</p>
-
-<input
-class="search"
-id="search"
-type="search"
-placeholder="🔍 Search your tools..."
-aria-label="Search calculators and tools"
-oninput="searchTools()"
->
-
+<div class="container hero-content">
+<div class="hero-badge">✦ Your Smart Learning Companion</div>
+<h1>Learn Smarter.<br>Calculate <span>Faster.</span></h1>
+<p>Welcome to EduNex — your all-in-one destination for free online calculators, mathematics tools and smart student resources.</p>
+<div class="hero-buttons">
+<a href="#tools" class="btn btn-primary">Explore Tools →</a>
+<a href="#guides" class="btn btn-secondary">Explore Math Guides</a>
+</div>
+</div>
 </section>
 
-<section class="container" id="tools">
-
-<h2 class="section-title">Explore Our Free Online Tools</h2>
-
-<p class="intro">
-Choose from our collection of free online calculators.
-Calculate percentages, find HCF and LCM, calculate GPA and BMI,
-convert units, generate QR codes and use many other useful tools.
-</p>
-
-<p class="tool-count">13 Free Online Tools Available</p>
-
-<div class="grid" id="toolGrid">
-
-<a class="card" href="age-calculator.html">
-<div class="emoji">🎂</div>
-<h3>Age Calculator</h3>
-<p>Calculate your exact age in years, months and days.</p>
-</a>
-
-<a class="card" href="percentage-calculator.html">
-<div class="emoji">📊</div>
-<h3>Percentage Calculator</h3>
-<p>Calculate percentages, increase and decrease.</p>
-</a>
-
-<a class="card" href="hcf-calculator.html">
-<div class="emoji">➗</div>
-<h3>HCF Calculator</h3>
-<p>Find the highest common factor of numbers.</p>
-</a>
-
-<a class="card" href="lcm-calculator.html">
-<div class="emoji">✖️</div>
-<h3>LCM Calculator</h3>
-<p>Find the least common multiple of numbers.</p>
-</a>
-
-<a class="card" href="bmi-calculator.html">
-<div class="emoji">⚖️</div>
-<h3>BMI Calculator</h3>
-<p>Calculate your body mass index.</p>
-</a>
-
-<a class="card" href="gpa-calculator.html">
-<div class="emoji">🎓</div>
-<h3>GPA Calculator</h3>
-<p>Calculate your average GPA for subjects.</p>
-</a>
-
-<a class="card" href="basic-calculator.html">
-<div class="emoji">🧮</div>
-<h3>Basic Calculator</h3>
-<p>Perform addition, subtraction, multiplication and division.</p>
-</a>
-
-<a class="card" href="password-generator.html">
-<div class="emoji">🔐</div>
-<h3>Password Generator</h3>
-<p>Create strong random passwords securely.</p>
-</a>
-
-<a class="card" href="word-counter.html">
-<div class="emoji">📝</div>
-<h3>Word Counter</h3>
-<p>Count words, characters, sentences and paragraphs.</p>
-</a>
-
-<a class="card" href="unit-converter.html">
-<div class="emoji">📏</div>
-<h3>Unit Converter</h3>
-<p>Convert length, weight, temperature and time.</p>
-</a>
-
-<a class="card" href="scientific-calculator.html">
-<div class="emoji">🔬</div>
-<h3>Scientific Calculator</h3>
-<p>Perform advanced scientific calculations.</p>
-</a>
-
-<a class="card" href="date-difference.html">
-<div class="emoji">📅</div>
-<h3>Date Difference Calculator</h3>
-<p>Calculate the time between two dates.</p>
-</a>
-
-<a class="card" href="qr-generator.html">
-<div class="emoji">📱</div>
-<h3>QR Code Generator</h3>
-<p>Create and download QR codes from text or URLs.</p>
-</a>
-
+<section class="tools-section" id="tools">
+<div class="container">
+<div class="section-heading">
+<h2>Explore Our <span>Smart Tools</span></h2>
+<p>Useful, simple and free online tools for students and everyone.</p>
 </div>
 
-<p class="no-results" id="noResults">
-No matching tools found. Try another search.
-</p>
-
-</section>
-
-<section class="container" id="about">
-
-<div class="info-section">
-
-<h2 class="section-title">About Noman's Math Tools</h2>
-
-<p>
-Noman's Math Tools is a free online platform designed to help
-students, teachers and everyday users with mathematical
-calculations and useful digital tools.
-
-Our collection includes HCF and LCM calculators,
-percentage calculators, GPA calculators, BMI calculators,
-scientific calculators, age calculators and other educational utilities.
-
-Our goal is to make mathematics easier and more accessible
-through simple and easy-to-use online tools.
-
-All our tools are free to use and do not require registration.
-</p>
-
+<div class="search-box">
+<span class="search-icon">⌕</span>
+<input type="search" id="toolSearch" placeholder="Search a calculator or tool..." aria-label="Search tools">
 </div>
 
+<div class="filters">
+<button class="filter-btn active" data-filter="all">All Tools</button>
+<button class="filter-btn" data-filter="math">Math</button>
+<button class="filter-btn" data-filter="student">Student</button>
+<button class="filter-btn" data-filter="utility">Utility</button>
+</div>
+
+<div class="tools-grid" id="toolsGrid">
+
+<a href="hcf-calculator.html" class="tool-card" data-category="math">
+<div class="tool-icon">➗</div><h3>HCF Calculator</h3>
+<p>Find the Highest Common Factor of numbers.</p><span class="tool-arrow">Use Calculator →</span>
+</a>
+
+<a href="lcm-calculator.html" class="tool-card" data-category="math">
+<div class="tool-icon">🔢</div><h3>LCM Calculator</h3>
+<p>Calculate the Least Common Multiple easily.</p><span class="tool-arrow">Use Calculator →</span>
+</a>
+
+<a href="percentage-calculator.html" class="tool-card" data-category="math">
+<div class="tool-icon">％</div><h3>Percentage Calculator</h3>
+<p>Calculate percentages, increases and decreases.</p><span class="tool-arrow">Use Calculator →</span>
+</a>
+
+<a href="basic-calculator.html" class="tool-card" data-category="math">
+<div class="tool-icon">🧮</div><h3>Basic Calculator</h3>
+<p>Perform everyday mathematical calculations.</p><span class="tool-arrow">Use Calculator →</span>
+</a>
+
+<a href="scientific-calculator.html" class="tool-card" data-category="math">
+<div class="tool-icon">📐</div><h3>Scientific Calculator</h3>
+<p>Calculate trigonometry, roots and more.</p><span class="tool-arrow">Use Calculator →</span>
+</a>
+
+<a href="gpa-calculator.html" class="tool-card" data-category="student">
+<div class="tool-icon">🎓</div><h3>GPA Calculator</h3>
+<p>Calculate your average grade point.</p><span class="tool-arrow">Use Calculator →</span>
+</a>
+
+<a href="age-calculator.html" class="tool-card" data-category="utility">
+<div class="tool-icon">🎂</div><h3>Age Calculator</h3>
+<p>Calculate your exact age in years and days.</p><span class="tool-arrow">Use Calculator →</span>
+</a>
+
+<a href="bmi-calculator.html" class="tool-card" data-category="utility">
+<div class="tool-icon">⚖️</div><h3>BMI Calculator</h3>
+<p>Calculate Body Mass Index using height and weight.</p><span class="tool-arrow">Use Calculator →</span>
+</a>
+
+<a href="password-generator.html" class="tool-card" data-category="utility">
+<div class="tool-icon">🔐</div><h3>Password Generator</h3>
+<p>Create strong random passwords.</p><span class="tool-arrow">Use Tool →</span>
+</a>
+
+<a href="word-counter.html" class="tool-card" data-category="student">
+<div class="tool-icon">📝</div><h3>Word Counter</h3>
+<p>Count words, characters and reading time.</p><span class="tool-arrow">Use Tool →</span>
+</a>
+
+<a href="unit-converter.html" class="tool-card" data-category="utility">
+<div class="tool-icon">📏</div><h3>Unit Converter</h3>
+<p>Convert length, weight, temperature and time.</p><span class="tool-arrow">Use Tool →</span>
+</a>
+
+<a href="date-difference.html" class="tool-card" data-category="utility">
+<div class="tool-icon">📅</div><h3>Date Difference</h3>
+<p>Find the difference between two dates.</p><span class="tool-arrow">Use Tool →</span>
+</a>
+
+<a href="qr-generator.html" class="tool-card" data-category="utility">
+<div class="tool-icon">▦</div><h3>QR Code Generator</h3>
+<p>Create QR codes from text or website links.</p><span class="tool-arrow">Use Tool →</span>
+</a>
+
+<div class="no-results" id="noResults">No matching tools found. Try another search.</div>
+</div>
+</div>
 </section>
 
-<section class="container" id="guides">
+<section id="features">
+<div class="container">
+<div class="section-heading">
+<h2>Why Choose <span>EduNex?</span></h2>
+<p>Designed to make learning and everyday calculations easier.</p>
+</div>
 
-<h2 class="section-title">Free Math Guides & Practice</h2>
+<div class="features-grid">
+<div class="feature-card">
+<div class="feature-icon">⚡</div>
+<h3>Fast & Easy</h3>
+<p>Use helpful tools quickly with a clean and simple interface.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🎯</div>
+<h3>Student Friendly</h3>
+<p>Useful resources for students, teachers and lifelong learners.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🌐</div>
+<h3>Free Online Access</h3>
+<p>Access our available tools online from your mobile or computer.</p>
+</div>
+</div>
+</div>
+</section>
 
-<p class="intro">
-Explore our educational guides and solved mathematics
-questions to improve your understanding of important
-mathematical topics.
-</p>
+<section class="guides-section" id="guides">
+<div class="container">
+<div class="section-heading">
+<h2>Math <span>Learning Guides</span></h2>
+<p>Improve your mathematics knowledge with simple guides.</p>
+</div>
 
-<div class="grid">
-
-<a class="card" href="hcf-lcm-guide.html">
-<div class="emoji">📘</div>
+<div class="guides-grid">
+<div class="guide-card">
+<div class="guide-icon">📘</div>
 <h3>HCF & LCM Guide</h3>
-<p>Learn HCF and LCM with examples.</p>
-</a>
-
-<a class="card" href="percentage-guide.html">
-<div class="emoji">📗</div>
-<h3>Percentage Guide</h3>
-<p>Learn percentage calculations.</p>
-</a>
-
-<a class="card" href="math-practice.html">
-<div class="emoji">✏️</div>
-<h3>Math Practice Questions</h3>
-<p>Practice mathematics for Class 6–10.</p>
-</a>
-
+<p>Learn the basic concepts and methods of finding HCF and LCM.</p>
+<a href="hcf-lcm-guide.html">Read Guide →</a>
 </div>
 
+<div class="guide-card">
+<div class="guide-icon">📊</div>
+<h3>Percentage Guide</h3>
+<p>Understand percentages with easy explanations and examples.</p>
+<a href="percentage-guide.html">Read Guide →</a>
+</div>
+
+<div class="guide-card">
+<div class="guide-icon">✏️</div>
+<h3>Math Practice</h3>
+<p>Practice important mathematics questions with solutions.</p>
+<a href="math-practice.html">Start Practice →</a>
+</div>
+</div>
+</div>
 </section>
 
-</main>
+<section id="about">
+<div class="container">
+<div class="about-box">
+<h2>About <span style="color:var(--cyan)">EduNex</span></h2>
+<p>EduNex is a learning-focused online platform offering free calculators, mathematics tools and useful student resources. Our goal is to make learning simpler, smarter and more accessible.</p>
+<a href="about.html" class="btn btn-primary">Learn More About Us →</a>
+</div>
+</div>
+</section>
 
 <footer>
+<div class="container">
+<div class="footer-grid">
 
-<h3>Noman's Math Tools</h3>
+<div class="footer-about">
+<a href="index.html" class="logo">
+<span class="logo-icon">
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 17C17 13 25 16 32 23V52C25 45 17 42 7 46V17Z" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M57 17C47 13 39 16 32 23V52C39 45 47 42 57 46V17Z" stroke="white" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M32 23V52" stroke="#36D9E8" stroke-width="3"/>
+<path d="M21 10L32 5L43 10L32 16L21 10Z" fill="#36D9E8"/>
+</svg>
+</span>
+<span class="logo-name">Edu<span>Nex</span></span>
+</a>
+<p>Smart Tools for Smarter Learning. Free online calculators and learning resources for everyone.</p>
+</div>
 
-<p>Free Online Math Calculators & Student Tools</p>
-
-<p>
-<a href="/">Home</a>
+<div class="footer-col">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="#tools">All Tools</a>
+<a href="#guides">Math Guides</a>
 <a href="about.html">About Us</a>
-<a href="contact.html">Contact Us</a>
-</p>
+<a href="contact.html">Contact</a>
+</div>
 
-<p>
+<div class="footer-col">
+<h3>Legal</h3>
 <a href="privacy.html">Privacy Policy</a>
 <a href="terms.html">Terms & Conditions</a>
-</p>
+</div>
 
-<p>
-© 2026 Noman's Math Tools. All Rights Reserved.
-</p>
+</div>
 
-<a class="back-top" href="#">Back to Top ↑</a>
-
+<div class="copyright">
+<p>© <span id="year"></span> EduNex. All Rights Reserved.</p>
+<p>Smart Tools for Smarter Learning.</p>
+</div>
+</div>
 </footer>
 
 <script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-function searchTools(){
-
-const query=document.getElementById('search').value.toLowerCase().trim();
-
-const cards=document.querySelectorAll('#toolGrid .card');
-
-let visibleCount=0;
-
-cards.forEach(card=>{
-
-const text=card.innerText.toLowerCase();
-
-if(text.includes(query)){
-card.style.display='block';
-visibleCount++;
-}else{
-card.style.display='none';
-}
-
+menuBtn.addEventListener("click", function(){
+    navLinks.classList.toggle("show");
+    menuBtn.textContent = navLinks.classList.contains("show") ? "✕" : "☰";
 });
 
-document.getElementById('noResults').style.display=
-visibleCount===0?'block':'none';
+document.querySelectorAll(".nav-links a").forEach(function(link){
+    link.addEventListener("click", function(){
+        navLinks.classList.remove("show");
+        menuBtn.textContent = "☰";
+    });
+});
 
+const searchInput = document.getElementById("toolSearch");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const toolCards = document.querySelectorAll(".tool-card");
+const noResults = document.getElementById("noResults");
+
+let currentFilter = "all";
+
+function filterTools(){
+    const query = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    toolCards.forEach(function(card){
+        const text = card.textContent.toLowerCase();
+        const category = card.dataset.category;
+
+        const matchesSearch = text.includes(query);
+        const matchesFilter = currentFilter === "all" || category === currentFilter;
+
+        if(matchesSearch && matchesFilter){
+            card.style.display = "block";
+            visibleCount++;
+        }else{
+            card.style.display = "none";
+        }
+    });
+
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
 }
 
+searchInput.addEventListener("input", filterTools);
+
+filterButtons.forEach(function(button){
+    button.addEventListener("click", function(){
+        filterButtons.forEach(function(item){
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        currentFilter = button.dataset.filter;
+        filterTools();
+    });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
