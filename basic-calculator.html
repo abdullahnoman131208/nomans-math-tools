@@ -4,197 +4,494 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Basic Calculator - Free Online Calculator | Noman's Method</title>
+
 <meta name="description" content="Use this free online basic calculator for addition, subtraction, multiplication and division.">
-<title>Basic Calculator - Free Online Calculator | Noman's Math Tools</title>
+<meta name="keywords" content="basic calculator, online calculator, math calculator, percentage calculator">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nomans-math-tools.pages.dev/basic-calculator.html">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#222;line-height:1.6}
-header{background:#4338ca;color:white;text-align:center;padding:25px 15px}
-header h1{margin:0;font-size:27px}
-.container{max-width:500px;margin:25px auto;padding:15px}
-.card,.info{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 15px #00000012}
-.display{width:100%;height:65px;text-align:right;font-size:28px;padding:12px;border:1px solid #ccc;border-radius:8px;margin-bottom:15px;background:#f9fafb;color:#222}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.keys button{padding:17px 5px;font-size:21px;font-weight:bold;border:0;border-radius:8px;background:#e5e7eb;color:#222;cursor:pointer}
-.keys button:hover{background:#d1d5db}
-.keys .operator{background:#e0e7ff;color:#3730a3}
-.keys .equal{background:#4338ca;color:white}
-.keys .clear{background:#fee2e2;color:#991b1b}
-.info{margin-top:20px}
-footer{text-align:center;padding:22px;color:#555}
-a{color:#4338ca}
+:root {
+    --primary: #123B65;
+    --secondary: #20A4A8;
+    --background: #F2F7FC;
+    --white: #FFFFFF;
+    --text: #18324D;
+    --muted: #64788D;
+    --border: #DCE8F1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 24px 15px;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.tagline {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #DCEAF7;
+}
+
+nav {
+    background: white;
+    padding: 13px 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+nav a {
+    display: inline-block;
+    margin: 4px 10px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--secondary);
+}
+
+.container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.card,
+.info {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 18px rgba(18, 59, 101, 0.06);
+}
+
+.card h2,
+.info h2 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+.display {
+    width: 100%;
+    height: 70px;
+    text-align: right;
+    font-size: 29px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 16px;
+    background: #F8FAFC;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.keys button {
+    padding: 17px 5px;
+    font-size: 21px;
+    font-weight: bold;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #EAF2F9;
+    color: var(--primary);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.keys button:hover {
+    background: #DCEAF7;
+}
+
+.keys .operator {
+    background: #DDF3F2;
+    color: #087E83;
+}
+
+.keys .operator:hover {
+    background: #BCE8E6;
+}
+
+.keys .equal {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.keys .equal:hover {
+    background: var(--secondary);
+}
+
+.keys .clear {
+    background: #FCE8E8;
+    color: #A32626;
+    border-color: #F4CCCC;
+}
+
+.keys .clear:hover {
+    background: #F8D5D5;
+}
+
+.info {
+    margin-top: 22px;
+}
+
+.info h3 {
+    color: var(--primary);
+}
+
+.info li {
+    margin-bottom: 7px;
+}
+
+.back-link {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.back-link a {
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link a:hover {
+    color: var(--secondary);
+}
+
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    margin-top: 35px;
+}
+
+footer h2 {
+    margin: 0 0 5px;
+    font-size: 22px;
+}
+
+footer p {
+    color: #DCEAF7;
+    margin: 5px 0;
+}
+
+.footer-links {
+    margin: 18px 0;
+}
+
+.footer-links a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 5px 9px;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #6DE0DF;
+}
+
+footer hr {
+    border: 0;
+    border-top: 1px solid #496782;
+    margin: 18px auto;
+    max-width: 600px;
+}
+
+.copyright {
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 18px auto;
+        padding: 12px;
+    }
+
+    .card,
+    .info {
+        padding: 19px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    nav a {
+        margin: 5px 7px;
+    }
+
+    .keys {
+        gap: 8px;
+    }
+
+    .keys button {
+        padding: 15px 4px;
+        font-size: 19px;
+    }
+
+    .display {
+        font-size: 25px;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>Basic Calculator</h1>
-<p>Simple online calculator for everyday mathematics</p>
+    <h1 class="brand">Noman's Method</h1>
+    <p class="tagline">Making Learning Simple and Accessible.</p>
 </header>
 
+<nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#tools">All Tools</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
 <main class="container">
-<div class="card">
-<h2>Calculator</h2>
 
-<input type="text" id="display" class="display" value="0" readonly aria-label="Calculator display">
+    <section class="card">
+        <h2>Basic Calculator</h2>
+        <p>Simple online calculator for everyday mathematics.</p>
 
-<div class="keys">
-<button class="clear" onclick="clearDisplay()">C</button>
-<button onclick="deleteLast()">DEL</button>
-<button class="operator" onclick="appendOperator('%')">%</button>
-<button class="operator" onclick="appendOperator('/')">÷</button>
+        <input
+            type="text"
+            id="display"
+            class="display"
+            value="0"
+            readonly
+            aria-label="Calculator display"
+        >
 
-<button onclick="appendNumber('7')">7</button>
-<button onclick="appendNumber('8')">8</button>
-<button onclick="appendNumber('9')">9</button>
-<button class="operator" onclick="appendOperator('*')">×</button>
+        <div class="keys">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="appendOperator('%')">%</button>
+            <button class="operator" onclick="appendOperator('/')">÷</button>
 
-<button onclick="appendNumber('4')">4</button>
-<button onclick="appendNumber('5')">5</button>
-<button onclick="appendNumber('6')">6</button>
-<button class="operator" onclick="appendOperator('-')">−</button>
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('*')">×</button>
 
-<button onclick="appendNumber('1')">1</button>
-<button onclick="appendNumber('2')">2</button>
-<button onclick="appendNumber('3')">3</button>
-<button class="operator" onclick="appendOperator('+')">+</button>
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('-')">−</button>
 
-<button onclick="appendNumber('0')">0</button>
-<button onclick="appendDecimal()">.</button>
-<button onclick="toggleSign()">±</button>
-<button class="equal" onclick="calculate()">=</button>
-</div>
-</div>
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
 
-<div class="info">
-<h2>About Basic Calculator</h2>
-<p>This calculator helps you perform common mathematical operations quickly.</p>
-<ul>
-<li>Addition (+)</li>
-<li>Subtraction (−)</li>
-<li>Multiplication (×)</li>
-<li>Division (÷)</li>
-<li>Percentage (%)</li>
-</ul>
-</div>
+            <button onclick="appendNumber('0')">0</button>
+            <button onclick="appendDecimal()">.</button>
+            <button onclick="toggleSign()">±</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </section>
 
-<p style="text-align:center;margin-top:20px">
-<a href="index.html">← Back to Home</a>
-</p>
+    <section class="info">
+        <h2>About Basic Calculator</h2>
+
+        <p>
+            This calculator helps you perform common mathematical
+            operations quickly and easily.
+        </p>
+
+        <h3>Available Operations</h3>
+
+        <ul>
+            <li>Addition (+)</li>
+            <li>Subtraction (−)</li>
+            <li>Multiplication (×)</li>
+            <li>Division (÷)</li>
+            <li>Percentage (%)</li>
+            <li>Decimal calculations</li>
+        </ul>
+    </section>
+
+    <div class="back-link">
+        <a href="index.html">← Back to Home</a>
+    </div>
+
 </main>
 
 <footer>
-<p>© 2026 Noman's Math Tools. All rights reserved.</p>
+    <h2>Noman's Method</h2>
+    <p>Making Learning Simple and Accessible.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        &copy; 2026 Noman's Method. All Rights Reserved.
+    </p>
 </footer>
 
 <script>
-const display=document.getElementById("display");
-let expression="0";
-let finished=false;
+const display = document.getElementById("display");
 
-function update(){
-  display.value=expression;
+let expression = "0";
+let finished = false;
+
+function update() {
+    display.value = expression;
 }
 
-function appendNumber(number){
-  if(expression==="Error" || finished){
-    expression=number;
-    finished=false;
-  }else if(expression==="0"){
-    expression=number;
-  }else{
-    expression+=number;
-  }
-  update();
-}
-
-function appendOperator(operator){
-  if(expression==="Error") return;
-
-  if(finished) finished=false;
-
-  if(/[+\-*/%]$/.test(expression)){
-    expression=expression.slice(0,-1)+operator;
-  }else{
-    expression+=operator;
-  }
-  update();
-}
-
-function appendDecimal(){
-  if(expression==="Error" || finished){
-    expression="0.";
-    finished=false;
-    update();
-    return;
-  }
-
-  const current=expression.split(/[+\-*/%]/).pop();
-  if(!current.includes(".")){
-    expression+=".";
-  }
-  update();
-}
-
-function clearDisplay(){
-  expression="0";
-  finished=false;
-  update();
-}
-
-function deleteLast(){
-  if(expression==="Error" || finished){
-    clearDisplay();
-    return;
-  }
-
-  expression=expression.slice(0,-1);
-  if(expression==="" || expression==="-") expression="0";
-  update();
-}
-
-function toggleSign(){
-  if(expression==="Error") return;
-
-  const match=expression.match(/(\d*\.?\d+)$/);
-  if(!match) return;
-
-  const start=match.index;
-  const before=expression.slice(0,start);
-  const number=match[0];
-
-  if(before.endsWith("-") && (before.length===1 || /[+\-*/%]$/.test(before))){
-    expression=before.slice(0,-1)+number;
-  }else{
-    expression=before+"-"+number;
-  }
-
-  update();
-}
-
-function calculate(){
-  if(expression==="Error") return;
-
-  try{
-    if(!/^[0-9+\-*/%.() ]+$/.test(expression)){
-      throw new Error("Invalid");
+function appendNumber(number) {
+    if (expression === "Error" || finished) {
+        expression = number;
+        finished = false;
+    } else if (expression === "0") {
+        expression = number;
+    } else {
+        expression += number;
     }
 
-    const value=Function('"use strict";return ('+expression+')')();
+    update();
+}
 
-    if(typeof value!=="number" || !Number.isFinite(value)){
-      throw new Error("Invalid");
+function appendOperator(operator) {
+    if (expression === "Error") return;
+
+    if (finished) finished = false;
+
+    if (/[+\-*/%]$/.test(expression)) {
+        expression = expression.slice(0, -1) + operator;
+    } else {
+        expression += operator;
     }
 
-    expression=String(Number(value.toPrecision(12)));
-    finished=true;
     update();
-  }catch(error){
-    expression="Error";
-    finished=true;
+}
+
+function appendDecimal() {
+    if (expression === "Error" || finished) {
+        expression = "0.";
+        finished = false;
+        update();
+        return;
+    }
+
+    const current = expression.split(/[+\-*/%]/).pop();
+
+    if (!current.includes(".")) {
+        expression += ".";
+    }
+
     update();
-  }
+}
+
+function clearDisplay() {
+    expression = "0";
+    finished = false;
+    update();
+}
+
+function deleteLast() {
+    if (expression === "Error" || finished) {
+        clearDisplay();
+        return;
+    }
+
+    expression = expression.slice(0, -1);
+
+    if (expression === "" || expression === "-") {
+        expression = "0";
+    }
+
+    update();
+}
+
+function toggleSign() {
+    if (expression === "Error") return;
+
+    const match = expression.match(/(\d*\.?\d+)$/);
+
+    if (!match) return;
+
+    const start = match.index;
+    const before = expression.slice(0, start);
+    const number = match[0];
+
+    if (
+        before.endsWith("-") &&
+        (before.length === 1 || /[+\-*/%]$/.test(before))
+    ) {
+        expression = before.slice(0, -1) + number;
+    } else {
+        expression = before + "-" + number;
+    }
+
+    update();
+}
+
+function calculate() {
+    if (expression === "Error") return;
+
+    try {
+        if (!/^[0-9+\-*/%.() ]+$/.test(expression)) {
+            throw new Error("Invalid");
+        }
+
+        const value = Function(
+            '"use strict";return (' + expression + ')'
+        )();
+
+        if (typeof value !== "number" || !Number.isFinite(value)) {
+            throw new Error("Invalid");
+        }
+
+        expression = String(Number(value.toPrecision(12)));
+        finished = true;
+        update();
+
+    } catch (error) {
+        expression = "Error";
+        finished = true;
+        update();
+    }
 }
 </script>
 
