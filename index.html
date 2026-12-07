@@ -10,106 +10,109 @@
 <meta name="author" content="EduNex">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nomans-math-tools.pages.dev/">
-<meta name="theme-color" content="#080d20">
+<meta name="theme-color" content="#123B65">
 
 <style>
 :root{
---bg:#080d20;
---card:#111d39;
---purple:#9167ff;
---cyan:#36d9e8;
---white:#f5f7ff;
---muted:#a8b3cc;
---border:rgba(255,255,255,.09);
+--bg:#F2F7FC;
+--card:#FFFFFF;
+--primary:#123B65;
+--secondary:#20A4A8;
+--text:#18324D;
+--muted:#64788D;
+--border:#DCE8F1;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.6}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
 a{text-decoration:none;color:inherit}
 .container{width:90%;max-width:1150px;margin:auto}
 
-/* Header */
-header{position:sticky;top:0;z-index:1000;background:rgba(8,13,32,.95);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+/* HEADER */
+header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
 .navbar{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px}
 .logo{display:flex;align-items:center;gap:9px;font-size:27px;font-weight:800;letter-spacing:-1px;white-space:nowrap}
-.logo-icon{width:39px;height:39px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan))}
+.logo-icon{width:39px;height:39px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--secondary))}
 .logo-icon svg{width:27px;height:27px}
-.logo-name{color:white}
-.logo-name span{color:var(--cyan)}
+.logo-name{color:var(--primary)}
+.logo-name span{color:var(--secondary)}
 .nav-links{display:flex;align-items:center;gap:25px}
-.nav-links a{color:var(--muted);font-size:14px;font-weight:600;transition:.3s}
-.nav-links a:hover{color:var(--cyan)}
-.menu-btn{display:none;background:none;border:none;color:white;font-size:27px;cursor:pointer}
+.nav-links a{color:#49647D;font-size:14px;font-weight:600;transition:.3s}
+.nav-links a:hover{color:var(--secondary)}
+.menu-btn{display:none;background:none;border:none;color:var(--primary);font-size:27px;cursor:pointer}
 
-/* Hero */
-.hero{padding:95px 0 85px;text-align:center;background:radial-gradient(ellipse at 20% 20%,rgba(145,103,255,.18),transparent 40%),radial-gradient(ellipse at 80% 70%,rgba(54,217,232,.12),transparent 40%)}
+/* HERO */
+.hero{padding:95px 0 85px;text-align:center;background:radial-gradient(ellipse at 15% 20%,rgba(32,164,168,.13),transparent 40%),radial-gradient(ellipse at 85% 70%,rgba(18,59,101,.12),transparent 45%),#F2F7FC}
 .hero-content{max-width:850px;margin:auto}
-.hero-badge{display:inline-block;padding:7px 17px;border:1px solid rgba(54,217,232,.3);border-radius:30px;background:rgba(54,217,232,.07);color:var(--cyan);font-size:13px;font-weight:700;margin-bottom:22px}
-.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.12;letter-spacing:-2px;margin-bottom:20px}
-.hero h1 span{background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-badge{display:inline-block;padding:7px 17px;border:1px solid #B9E5E3;border-radius:30px;background:#E1F4F3;color:#16898D;font-size:13px;font-weight:700;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.12;letter-spacing:-2px;margin-bottom:20px;color:var(--primary)}
+.hero h1 span{background:linear-gradient(90deg,#123B65,#20A4A8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{max-width:650px;margin:0 auto 30px;color:var(--muted);font-size:17px}
 .hero-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
 .btn{display:inline-block;padding:13px 25px;border-radius:10px;font-weight:700;transition:.3s}
-.btn-primary{color:#071222;background:linear-gradient(100deg,var(--cyan),#8e9cff)}
-.btn-secondary{border:1px solid var(--border);background:rgba(255,255,255,.04)}
+.btn-primary{color:#fff;background:linear-gradient(100deg,#123B65,#20A4A8)}
+.btn-secondary{color:var(--primary);border:1px solid #C8D9E7;background:#fff}
 .btn:hover{transform:translateY(-3px)}
 
-/* Sections */
+/* SECTIONS */
 section{padding:75px 0}
 .section-heading{text-align:center;margin-bottom:38px}
-.section-heading h2{font-size:clamp(27px,4vw,38px);margin-bottom:10px}
-.section-heading h2 span{color:var(--cyan)}
+.section-heading h2{font-size:clamp(27px,4vw,38px);margin-bottom:10px;color:var(--primary)}
+.section-heading h2 span{color:var(--secondary)}
 .section-heading p{color:var(--muted);font-size:15px}
 
-/* Tools */
-.tools-section{background:linear-gradient(180deg,#0b1228,#0a1023)}
+/* TOOLS */
+.tools-section{background:#EAF2F8}
 .search-box{max-width:600px;margin:0 auto 28px;position:relative}
-.search-box input{width:100%;padding:17px 20px 17px 48px;border:1px solid var(--border);border-radius:13px;outline:none;background:var(--card);color:white;font-size:15px}
-.search-box input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(54,217,232,.1)}
-.search-icon{position:absolute;left:17px;top:13px;font-size:20px}
+.search-box input{width:100%;padding:17px 20px 17px 48px;border:1px solid #D3E1EC;border-radius:13px;outline:none;background:#fff;color:var(--text);font-size:15px}
+.search-box input:focus{border-color:var(--secondary);box-shadow:0 0 0 3px rgba(32,164,168,.12)}
+.search-box input::placeholder{color:#8497A9}
+.search-icon{position:absolute;left:17px;top:13px;font-size:20px;color:var(--primary)}
 .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:32px}
-.filter-btn{padding:9px 17px;border-radius:30px;border:1px solid var(--border);color:var(--muted);background:var(--card);cursor:pointer;font-size:13px;font-weight:600;transition:.3s}
-.filter-btn:hover,.filter-btn.active{background:linear-gradient(100deg,var(--purple),#586bdb);color:white;border-color:transparent}
+.filter-btn{padding:9px 17px;border-radius:30px;border:1px solid #D3E1EC;color:#49647D;background:#fff;cursor:pointer;font-size:13px;font-weight:600;transition:.3s}
+.filter-btn:hover,.filter-btn.active{background:linear-gradient(100deg,#123B65,#20A4A8);color:#fff;border-color:transparent}
 .tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:19px}
-.tool-card{display:block;padding:23px 19px;min-height:185px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(145deg,#14213f,#101a32);transition:.3s}
-.tool-card:hover{transform:translateY(-6px);border-color:rgba(54,217,232,.55);box-shadow:0 12px 30px rgba(0,0,0,.2)}
-.tool-icon{width:48px;height:48px;display:flex;justify-content:center;align-items:center;border-radius:13px;background:rgba(145,103,255,.15);font-size:25px;margin-bottom:15px}
-.tool-card h3{font-size:17px;margin-bottom:7px}
+.tool-card{display:block;padding:23px 19px;min-height:185px;border:1px solid var(--border);border-radius:15px;background:#fff;box-shadow:0 5px 18px rgba(18,59,101,.045);transition:.3s}
+.tool-card:hover{transform:translateY(-6px);border-color:var(--secondary);box-shadow:0 12px 28px rgba(18,59,101,.10)}
+.tool-icon{width:48px;height:48px;display:flex;justify-content:center;align-items:center;border-radius:13px;background:#E4F4F3;font-size:25px;margin-bottom:15px}
+.tool-card h3{font-size:17px;margin-bottom:7px;color:var(--primary)}
 .tool-card p{font-size:13px;color:var(--muted)}
-.tool-arrow{display:block;color:var(--cyan);font-size:13px;font-weight:700;margin-top:12px}
+.tool-arrow{display:block;color:#16898D;font-size:13px;font-weight:700;margin-top:12px}
 .no-results{display:none;text-align:center;color:var(--muted);padding:30px;grid-column:1/-1}
 
-/* Features */
+/* FEATURES */
 .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.feature-card{padding:28px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.feature-card{padding:28px;border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(18,59,101,.04)}
 .feature-icon{font-size:30px;margin-bottom:13px}
-.feature-card h3{margin-bottom:9px;font-size:19px}
+.feature-card h3{margin-bottom:9px;font-size:19px;color:var(--primary)}
 .feature-card p{color:var(--muted);font-size:14px}
 
-/* Guides */
-.guides-section{background:#0c142b}
+/* GUIDES */
+.guides-section{background:#EAF2F8}
 .guides-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.guide-card{padding:25px;border-radius:15px;background:var(--card);border:1px solid var(--border);transition:.3s}
-.guide-card:hover{transform:translateY(-5px);border-color:var(--purple)}
+.guide-card{padding:25px;border-radius:15px;background:#fff;border:1px solid var(--border);transition:.3s}
+.guide-card:hover{transform:translateY(-5px);border-color:var(--secondary)}
 .guide-icon{font-size:30px;margin-bottom:12px}
-.guide-card h3{font-size:18px;margin-bottom:8px}
+.guide-card h3{font-size:18px;margin-bottom:8px;color:var(--primary)}
 .guide-card p{color:var(--muted);font-size:14px;margin-bottom:14px}
-.guide-card a{color:var(--cyan);font-size:14px;font-weight:700}
+.guide-card a{color:#16898D;font-size:14px;font-weight:700}
 
-/* About */
-.about-box{max-width:850px;margin:auto;text-align:center;padding:40px 25px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(130deg,rgba(145,103,255,.10),rgba(54,217,232,.07))}
-.about-box p{color:var(--muted);margin:15px auto 23px;max-width:680px}
+/* ABOUT */
+.about-box{max-width:850px;margin:auto;text-align:center;padding:40px 25px;border:1px solid #C9DFE9;border-radius:20px;background:linear-gradient(130deg,#E5F1F8,#E2F5F3)}
+.about-box h2{color:var(--primary)}
+.about-box p{color:#526D84;margin:15px auto 23px;max-width:680px}
 
-/* Footer */
-footer{padding:48px 0 20px;background:#060a17;border-top:1px solid var(--border)}
+/* FOOTER */
+footer{padding:48px 0 20px;background:#123B65;border-top:1px solid #244F75}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;padding-bottom:35px}
-.footer-about p{max-width:380px;color:var(--muted);font-size:14px;margin-top:14px}
-.footer-col h3{font-size:16px;margin-bottom:15px}
-.footer-col a{display:block;color:var(--muted);font-size:14px;margin-bottom:10px;transition:.3s}
-.footer-col a:hover{color:var(--cyan)}
-.copyright{text-align:center;border-top:1px solid var(--border);padding-top:20px;color:var(--muted);font-size:13px}
+.footer-about p{max-width:380px;color:#D1E0EC;font-size:14px;margin-top:14px}
+footer .logo-name{color:#fff}
+.footer-col h3{font-size:16px;margin-bottom:15px;color:#fff}
+.footer-col a{display:block;color:#D1E0EC;font-size:14px;margin-bottom:10px;transition:.3s}
+.footer-col a:hover{color:#62E0DC}
+.copyright{text-align:center;border-top:1px solid rgba(255,255,255,.17);padding-top:20px;color:#D1E0EC;font-size:13px}
 
-/* Responsive */
+/* RESPONSIVE */
 @media(max-width:900px){
 .tools-grid{grid-template-columns:repeat(2,1fr)}
 .features-grid,.guides-grid{grid-template-columns:repeat(2,1fr)}
@@ -120,7 +123,7 @@ footer{padding:48px 0 20px;background:#060a17;border-top:1px solid var(--border)
 .logo{font-size:24px}
 .logo-icon{width:35px;height:35px}
 .menu-btn{display:block}
-.nav-links{display:none;position:absolute;top:67px;left:0;width:100%;padding:20px 5%;background:#0b1329;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:17px}
+.nav-links{display:none;position:absolute;top:67px;left:0;width:100%;padding:20px 5%;background:#fff;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:17px}
 .nav-links.show{display:flex}
 .hero{padding:75px 0 65px}
 .hero h1{letter-spacing:-1px}
@@ -159,9 +162,7 @@ section{padding:58px 0}
 </span>
 <span class="logo-name">Edu<span>Nex</span></span>
 </a>
-
 <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-
 <nav class="nav-links" id="navLinks">
 <a href="index.html">Home</a>
 <a href="#tools">Tools</a>
@@ -282,7 +283,6 @@ section{padding:58px 0}
 <h2>Why Choose <span>EduNex?</span></h2>
 <p>Designed to make learning and everyday calculations easier.</p>
 </div>
-
 <div class="features-grid">
 <div class="feature-card">
 <div class="feature-icon">⚡</div>
@@ -309,7 +309,6 @@ section{padding:58px 0}
 <h2>Math <span>Learning Guides</span></h2>
 <p>Improve your mathematics knowledge with simple guides.</p>
 </div>
-
 <div class="guides-grid">
 <div class="guide-card">
 <div class="guide-icon">📘</div>
@@ -317,14 +316,12 @@ section{padding:58px 0}
 <p>Learn the basic concepts and methods of finding HCF and LCM.</p>
 <a href="hcf-lcm-guide.html">Read Guide →</a>
 </div>
-
 <div class="guide-card">
 <div class="guide-icon">📊</div>
 <h3>Percentage Guide</h3>
 <p>Understand percentages with easy explanations and examples.</p>
 <a href="percentage-guide.html">Read Guide →</a>
 </div>
-
 <div class="guide-card">
 <div class="guide-icon">✏️</div>
 <h3>Math Practice</h3>
@@ -338,7 +335,7 @@ section{padding:58px 0}
 <section id="about">
 <div class="container">
 <div class="about-box">
-<h2>About <span style="color:var(--cyan)">EduNex</span></h2>
+<h2>About <span style="color:#20A4A8">EduNex</span></h2>
 <p>EduNex is a learning-focused online platform offering free calculators, mathematics tools and useful student resources. Our goal is to make learning simpler, smarter and more accessible.</p>
 <a href="about.html" class="btn btn-primary">Learn More About Us →</a>
 </div>
@@ -389,65 +386,63 @@ section{padding:58px 0}
 </footer>
 
 <script>
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
 
-menuBtn.addEventListener("click", function(){
-    navLinks.classList.toggle("show");
-    menuBtn.textContent = navLinks.classList.contains("show") ? "✕" : "☰";
+menuBtn.addEventListener("click",function(){
+navLinks.classList.toggle("show");
+menuBtn.textContent=navLinks.classList.contains("show")?"✕":"☰";
 });
 
 document.querySelectorAll(".nav-links a").forEach(function(link){
-    link.addEventListener("click", function(){
-        navLinks.classList.remove("show");
-        menuBtn.textContent = "☰";
-    });
+link.addEventListener("click",function(){
+navLinks.classList.remove("show");
+menuBtn.textContent="☰";
+});
 });
 
-const searchInput = document.getElementById("toolSearch");
-const filterButtons = document.querySelectorAll(".filter-btn");
-const toolCards = document.querySelectorAll(".tool-card");
-const noResults = document.getElementById("noResults");
+const searchInput=document.getElementById("toolSearch");
+const filterButtons=document.querySelectorAll(".filter-btn");
+const toolCards=document.querySelectorAll(".tool-card");
+const noResults=document.getElementById("noResults");
 
-let currentFilter = "all";
+let currentFilter="all";
 
 function filterTools(){
-    const query = searchInput.value.toLowerCase().trim();
-    let visibleCount = 0;
+const query=searchInput.value.toLowerCase().trim();
+let visibleCount=0;
 
-    toolCards.forEach(function(card){
-        const text = card.textContent.toLowerCase();
-        const category = card.dataset.category;
+toolCards.forEach(function(card){
+const text=card.textContent.toLowerCase();
+const category=card.dataset.category;
+const matchesSearch=text.includes(query);
+const matchesFilter=currentFilter==="all"||category===currentFilter;
 
-        const matchesSearch = text.includes(query);
-        const matchesFilter = currentFilter === "all" || category === currentFilter;
-
-        if(matchesSearch && matchesFilter){
-            card.style.display = "block";
-            visibleCount++;
-        }else{
-            card.style.display = "none";
-        }
-    });
-
-    noResults.style.display = visibleCount === 0 ? "block" : "none";
+if(matchesSearch&&matchesFilter){
+card.style.display="block";
+visibleCount++;
+}else{
+card.style.display="none";
 }
-
-searchInput.addEventListener("input", filterTools);
-
-filterButtons.forEach(function(button){
-    button.addEventListener("click", function(){
-        filterButtons.forEach(function(item){
-            item.classList.remove("active");
-        });
-
-        button.classList.add("active");
-        currentFilter = button.dataset.filter;
-        filterTools();
-    });
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+noResults.style.display=visibleCount===0?"block":"none";
+}
+
+searchInput.addEventListener("input",filterTools);
+
+filterButtons.forEach(function(button){
+button.addEventListener("click",function(){
+filterButtons.forEach(function(item){
+item.classList.remove("active");
+});
+button.classList.add("active");
+currentFilter=button.dataset.filter;
+filterTools();
+});
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 
 </body>
