@@ -5,18 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Percentage: Formulas, Examples and Practice | Noman's Math Tools</title>
+<title>Percentage: Formulas, Examples and Practice | Noman's Method</title>
 
 <meta name="description" content="Learn percentage calculations with simple formulas, step-by-step examples, percentage increase and decrease, discounts, profit and loss, and practice questions.">
 
 <meta name="robots" content="index, follow">
-<meta name="author" content="Noman's Math Tools">
+<meta name="author" content="Noman's Method">
 
 <link rel="canonical" href="https://nomans-math-tools.pages.dev/percentage-guide.html">
 
-<meta property="og:title" content="Percentage: Complete Guide with Formulas and Examples">
+<meta property="og:title" content="Percentage: Complete Guide with Formulas and Examples | Noman's Method">
 <meta property="og:description" content="Understand percentages with easy formulas, solved examples and practice questions for students.">
-<meta property="og:url" content="https://nomans-math-tools.netlify.app/percentage-guide.html">
+<meta property="og:url" content="https://nomans-math-tools.pages.dev/percentage-guide.html">
 <meta property="og:type" content="article">
 
 <style>
@@ -28,32 +28,78 @@ body {
     font-family: Arial, sans-serif;
     line-height: 1.8;
     margin: 0;
-    padding: 15px;
-    background: #f5f5fa;
-    color: #333;
+    padding: 0;
+    background: #F2F7FC;
+    color: #18324D;
 }
 
+/* Header */
+
+header {
+    background: #123B65;
+    padding: 18px 20px;
+    color: white;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #20A4A8;
+}
+
+/* Main Content */
+
 .container {
-    max-width: 850px;
-    margin: 25px auto;
-    padding: 30px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 35px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
 }
 
 h1, h2, h3 {
-    color: #5636a5;
+    color: #123B65;
     line-height: 1.4;
 }
 
 h1 {
-    font-size: 30px;
+    font-size: 32px;
+    margin-top: 0;
 }
 
 h2 {
     font-size: 23px;
-    margin-top: 30px;
+    margin-top: 32px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #DCE8F1;
 }
 
 h3 {
@@ -66,24 +112,26 @@ p {
 }
 
 .example {
-    background: #f1edff;
+    background: #F0F8FA;
     padding: 15px 20px;
-    border-left: 4px solid #5636a5;
+    border-left: 4px solid #20A4A8;
     margin: 18px 0;
-    border-radius: 6px;
+    border-radius: 7px;
 }
 
 .formula {
-    background: #fff8e8;
-    padding: 15px;
-    border-left: 4px solid #e3a326;
+    background: #FFF8E8;
+    padding: 17px;
+    border-left: 4px solid #E3A326;
     margin: 18px 0;
-    border-radius: 6px;
+    border-radius: 7px;
     font-weight: bold;
+    text-align: center;
+    font-size: 17px;
 }
 
 a {
-    color: #5636a5;
+    color: #16878B;
     text-decoration: none;
 }
 
@@ -102,36 +150,85 @@ table {
 }
 
 th, td {
-    border: 1px solid #ddd;
-    padding: 10px;
+    border: 1px solid #DCE8F1;
+    padding: 12px;
     text-align: left;
 }
 
 th {
-    background: #f1edff;
-    color: #5636a5;
+    background: #EAF4F8;
+    color: #123B65;
 }
 
-.footer {
-    margin-top: 35px;
-    padding-top: 20px;
-    border-top: 1px solid #eee;
+/* Footer */
+
+footer {
+    background: #123B65;
+    color: #FFFFFF;
+    padding: 35px 20px 20px;
     text-align: center;
-    font-size: 14px;
+    margin-top: 40px;
 }
 
-.footer a {
-    margin: 0 7px;
+footer h2 {
+    font-size: 25px;
+    margin: 0 0 10px;
+    color: white;
+    border: none;
+    padding: 0;
 }
 
-@media(max-width:600px) {
+footer p {
+    color: #DCE8F1;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #20A4A8;
+}
+
+footer hr {
+    border: 0;
+    border-top: 1px solid #45627E;
+    margin: 20px 0;
+}
+
+.copyright {
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+
+@media(max-width: 600px) {
+    .header-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
     .container {
         padding: 20px;
-        margin: 10px auto;
+        margin: 15px 10px;
     }
 
     h1 {
-        font-size: 25px;
+        font-size: 26px;
     }
 
     h2 {
@@ -141,11 +238,31 @@ th {
     table {
         font-size: 14px;
     }
+
+    th, td {
+        padding: 8px;
+    }
 }
 </style>
 </head>
 
 <body>
+
+<!-- Header -->
+
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="brand">Noman's Method</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Main Content -->
 
 <main class="container">
 
@@ -390,24 +507,32 @@ Percentage makes many mathematical calculations easier. Understanding the formul
 </p>
 
 <p>
-Visit <a href="index.html"><strong>Noman's Math Tools</strong></a> to explore free online calculators and educational tools.
+Visit <a href="index.html"><strong>Noman's Method</strong></a> to explore free online calculators and educational tools.
 </p>
-
-<div class="footer">
-
-<p>
-<a href="index.html">Home</a> |
-<a href="about.html">About Us</a> |
-<a href="contact.html">Contact</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="terms.html">Terms & Conditions</a>
-</p>
-
-<p>© 2026 Noman's Math Tools. All rights reserved.</p>
-
-</div>
 
 </main>
+
+<!-- Footer -->
+
+<footer>
+    <h2>Noman's Method</h2>
+
+    <p>Making Learning Simple and Accessible.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        &copy; 2026 Noman's Method. All Rights Reserved.
+    </p>
+</footer>
 
 </body>
 </html>
