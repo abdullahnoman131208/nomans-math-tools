@@ -5,18 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Math Practice Questions with Solutions | Class 6–10 | Noman's Math Tools</title>
+<title>Math Practice Questions with Solutions | Class 6–10 | Noman's Method</title>
 
 <meta name="description" content="Practice mathematics questions for classes 6 to 10 with step-by-step solutions. Learn HCF, LCM, percentage, ratio, algebra, geometry and important formulas.">
 
 <meta name="robots" content="index, follow">
-<meta name="author" content="Noman's Math Tools">
+<meta name="author" content="Noman's Method">
 
 <link rel="canonical" href="https://nomans-math-tools.pages.dev/math-practice.html">
 
-<meta property="og:title" content="Math Practice Questions with Solutions | Class 6–10">
+<meta property="og:title" content="Math Practice Questions with Solutions | Class 6–10 | Noman's Method">
 <meta property="og:description" content="Improve your mathematics skills with practice questions, formulas and step-by-step solutions.">
-<meta property="og:url" content="https://nomans-math-tools.netlify.app/math-practice.html">
+<meta property="og:url" content="https://nomans-math-tools.pages.dev/math-practice.html">
 <meta property="og:type" content="article">
 
 <style>
@@ -28,108 +28,131 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     line-height: 1.8;
-    color: #263247;
-    background: #f5f7fb;
+    color: #18324D;
+    background: #F2F7FC;
 }
+
+/* Header */
 
 header {
-    background: linear-gradient(135deg, #40217d, #7050bd);
+    background: #123B65;
+    padding: 18px 20px;
     color: white;
-    padding: 38px 16px;
-    text-align: center;
 }
 
-header h1 {
-    margin: 0 0 10px;
-    font-size: 30px;
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-header p {
-    margin: 0;
+.brand {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
 }
 
 nav {
-    background: white;
-    padding: 15px 10px;
-    text-align: center;
-    box-shadow: 0 2px 8px #0000000b;
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
 }
 
 nav a {
-    color: #40217d;
+    color: white;
     text-decoration: none;
-    margin: 0 9px;
-    font-weight: bold;
+    font-size: 15px;
 }
 
+nav a:hover {
+    color: #20A4A8;
+}
+
+/* Page Introduction */
+
+.page-intro {
+    background: linear-gradient(135deg, #123B65, #176D83);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.page-intro h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+}
+
+.page-intro p {
+    margin: 0;
+    color: #E1F1F5;
+}
+
+/* Main Content */
+
 main {
-    max-width: 900px;
-    margin: 25px auto;
+    max-width: 950px;
+    margin: 30px auto;
     padding: 0 15px;
 }
 
 article {
     background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 10px #0000000b;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
 }
 
 h2 {
-    color: #40217d;
+    color: #123B65;
     font-size: 23px;
+    margin-top: 0;
 }
 
 h3 {
-    color: #293d62;
+    color: #234C6B;
     font-size: 18px;
+    margin-top: 23px;
 }
 
 .question {
-    background: #f1edff;
+    background: #F0F8FA;
     padding: 15px;
     border-radius: 8px;
     margin: 15px 0;
-    border-left: 4px solid #7050bd;
+    border-left: 4px solid #20A4A8;
 }
 
 .answer {
-    background: #eaf8ef;
+    background: #EDF7F2;
     padding: 15px;
     border-radius: 8px;
     margin-top: 10px;
+    border-left: 4px solid #39A879;
 }
 
 .formula {
-    background: #fff8e8;
+    background: #FFF8E8;
     padding: 15px;
-    border-left: 4px solid #e3a326;
+    border-left: 4px solid #E3A326;
     border-radius: 8px;
     margin: 15px 0;
-}
-
-button {
-    background: #5636a5;
-    color: white;
-    border: none;
-    padding: 10px 17px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    margin-top: 8px;
-}
-
-button:hover {
-    background: #40217d;
 }
 
 details {
     margin-top: 12px;
+    border: 1px solid #DCE8F1;
+    border-radius: 8px;
+    padding: 5px 12px;
 }
 
 summary {
-    color: #5636a5;
+    color: #16878B;
     font-weight: bold;
     cursor: pointer;
     padding: 8px 0;
@@ -140,43 +163,90 @@ li {
 }
 
 a {
-    color: #5636a5;
-}
-
-footer {
-    text-align: center;
-    background: #21163c;
-    color: white;
-    padding: 25px 15px;
-    margin-top: 35px;
-}
-
-footer a {
-    color: white;
-    margin: 0 8px;
+    color: #16878B;
     text-decoration: none;
 }
 
-footer a:hover {
+a:hover {
     text-decoration: underline;
 }
 
+.resource-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    background: #123B65;
+    color: #FFFFFF;
+    padding: 35px 20px 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+footer h2 {
+    font-size: 25px;
+    margin: 0 0 10px;
+    color: white;
+}
+
+footer p {
+    color: #DCE8F1;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #20A4A8;
+}
+
+footer hr {
+    border: 0;
+    border-top: 1px solid #45627E;
+    margin: 20px 0;
+}
+
+.copyright {
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+
 @media(max-width:600px) {
-    header h1 {
-        font-size: 24px;
+    .header-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .page-intro h1 {
+        font-size: 25px;
     }
 
     article {
-        padding: 19px;
+        padding: 20px;
     }
 
     h2 {
         font-size: 21px;
-    }
-
-    nav a {
-        display: inline-block;
-        margin: 5px 7px;
     }
 }
 </style>
@@ -184,18 +254,28 @@ footer a:hover {
 
 <body>
 
+<!-- Header -->
+
 <header>
-<h1>Math Practice Questions with Solutions</h1>
-<p>Class 6–10 | Learn Mathematics Step by Step</p>
+    <div class="header-inner">
+        <a href="index.html" class="brand">Noman's Method</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
 </header>
 
-<nav>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="hcf-lcm-guide.html">HCF & LCM Guide</a>
-<a href="percentage-guide.html">Percentage Guide</a>
-</nav>
+<!-- Page Introduction -->
+
+<section class="page-intro">
+    <h1>Math Practice Questions with Solutions</h1>
+    <p>Class 6–10 | Learn Mathematics Step by Step</p>
+</section>
+
+<!-- Main Content -->
 
 <main>
 
@@ -248,7 +328,7 @@ LCM = 2² × 3²<br>
 
 <p>
 <strong>Learn more:</strong>
-<a href="hcf-lcm-guide.html">Complete HCF and LCM Guide</a>
+<a class="resource-link" href="hcf-lcm-guide.html">Complete HCF and LCM Guide</a>
 </p>
 </article>
 
@@ -288,7 +368,7 @@ Percentage = (Obtained marks / Total marks) × 100<br>
 
 <p>
 <strong>Learn more:</strong>
-<a href="percentage-guide.html">Complete Percentage Guide</a>
+<a class="resource-link" href="percentage-guide.html">Complete Percentage Guide</a>
 </p>
 </article>
 
@@ -455,7 +535,6 @@ Length × Width
 <strong>Average:</strong><br>
 Sum of Values / Number of Values
 </div>
-
 </article>
 
 <article>
@@ -481,25 +560,32 @@ Regular practice is one of the best ways to improve mathematics skills. Students
 
 <p>
 <strong>Explore more free mathematics resources:</strong>
-<a href="index.html">Noman's Math Tools</a>.
+<a href="index.html">Noman's Method</a>.
 </p>
-
 </article>
 
 </main>
 
+<!-- Footer -->
+
 <footer>
+    <h2>Noman's Method</h2>
 
-<p>© 2026 Noman's Math Tools. All rights reserved.</p>
+    <p>Making Learning Simple and Accessible.</p>
 
-<p>
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="privacy.html">Privacy Policy</a>
-<a href="terms.html">Terms & Conditions</a>
-</p>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
 
+    <hr>
+
+    <p class="copyright">
+        &copy; 2026 Noman's Method. All Rights Reserved.
+    </p>
 </footer>
 
 </body>
