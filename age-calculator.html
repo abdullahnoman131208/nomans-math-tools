@@ -5,125 +5,232 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Age Calculator - Calculate Your Exact Age | Noman's Math Tools</title>
+<title>Age Calculator - Calculate Your Exact Age | Noman's Method</title>
 
-<meta name="description" content="Calculate your exact age in years, months and days using this free online age calculator.">
+<meta name="description" content="Calculate your exact age in years, months and days with the free online Age Calculator from Noman's Method.">
+<meta name="keywords" content="age calculator, calculate age, exact age calculator, date of birth calculator">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nomans-math-tools.pages.dev/age-calculator.html">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-font-family:Arial,sans-serif;
-background:#f5f6ff;
-color:#252544;
-line-height:1.7;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-header{
-background:linear-gradient(120deg,#4932b4,#8663ed);
-color:white;
-text-align:center;
-padding:30px 15px;
+body {
+    font-family: Arial, sans-serif;
+    background: #F2F7FC;
+    color: #18324D;
+    line-height: 1.7;
 }
 
-header h1{font-size:27px}
-
-nav{
-background:white;
-padding:14px;
-text-align:center;
-box-shadow:0 2px 8px #ddd;
+header {
+    background: #123B65;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
 }
 
-nav a{
-color:#5940c5;
-text-decoration:none;
-margin:0 9px;
-font-weight:bold;
-font-size:14px;
+.brand {
+    color: white;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: bold;
 }
 
-.container{
-max-width:750px;
-margin:30px auto;
-padding:15px;
+header p {
+    margin-top: 5px;
+    color: #DCE8F1;
 }
 
-.card{
-background:white;
-padding:25px;
-border-radius:14px;
-box-shadow:0 3px 14px #ddd;
-margin-bottom:22px;
+nav {
+    background: white;
+    padding: 14px 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(18,59,101,0.08);
 }
 
-h2{
-color:#5036b7;
-margin-bottom:15px;
-text-align:center;
+nav a {
+    color: #123B65;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+    font-size: 14px;
 }
 
-label{
-display:block;
-font-weight:bold;
-margin:15px 0 7px;
+nav a:hover {
+    color: #20A4A8;
 }
 
-input{
-width:100%;
-padding:13px;
-border:1px solid #ccc;
-border-radius:8px;
-font-size:16px;
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 15px;
 }
 
-button{
-width:100%;
-padding:13px;
-margin-top:18px;
-background:#6545db;
-color:white;
-border:0;
-border-radius:8px;
-font-size:16px;
-cursor:pointer;
+.page-intro {
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-button:hover{background:#4932b4}
-
-.result{
-display:none;
-margin-top:20px;
-padding:18px;
-background:#f0edff;
-border-radius:10px;
-text-align:center;
+.page-intro h1 {
+    color: #123B65;
+    font-size: 29px;
+    margin-bottom: 8px;
 }
 
-.result strong{
-font-size:22px;
-color:#5036b7;
+.page-intro p {
+    color: #64788D;
 }
 
-footer{
-background:#252044;
-color:white;
-text-align:center;
-padding:25px 10px;
-margin-top:35px;
+.card {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #DCE8F1;
+    box-shadow: 0 3px 14px rgba(18,59,101,0.06);
+    margin-bottom: 22px;
 }
 
-footer a{
-color:white;
-margin:5px;
-text-decoration:none;
+h2 {
+    color: #123B65;
+    margin-bottom: 15px;
+    font-size: 21px;
 }
 
-@media(max-width:480px){
-header h1{font-size:23px}
-.card{padding:18px}
+label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DCE8F1;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #18324D;
+    background: white;
+}
+
+input:focus {
+    outline: 2px solid #20A4A8;
+    border-color: #20A4A8;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 18px;
+    background: #20A4A8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #16888C;
+}
+
+.result {
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    background: #EAF7F7;
+    border: 1px solid #BDE4E3;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.result strong {
+    font-size: 20px;
+    color: #123B65;
+}
+
+.age-number {
+    color: #16888C;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+ol {
+    padding-left: 22px;
+}
+
+ol li {
+    margin-bottom: 7px;
+}
+
+footer {
+    background: #123B65;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 35px;
+}
+
+footer h2 {
+    color: white;
+    margin-bottom: 5px;
+}
+
+footer p {
+    color: #DCE8F1;
+}
+
+.footer-links {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #20A4A8;
+}
+
+footer hr {
+    border: 0;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin: 18px 0;
+}
+
+.copyright {
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    .brand {
+        font-size: 23px;
+    }
+
+    .page-intro h1 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 19px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 7px;
+    }
 }
 </style>
 </head>
@@ -131,119 +238,141 @@ header h1{font-size:23px}
 <body>
 
 <header>
-<h1>🎂 Age Calculator</h1>
-<p>Calculate Your Exact Age Online</p>
+    <a href="index.html" class="brand">Noman's Method</a>
+    <p>Making Learning Simple and Accessible.</p>
 </header>
 
 <nav>
-<a href="/">Home</a>
-<a href="/#tools">All Tools</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
+    <a href="index.html">Home</a>
+    <a href="index.html#tools">All Tools</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
 </nav>
 
 <main class="container">
 
-<section class="card">
-<h2>Calculate Your Age</h2>
+    <section class="page-intro">
+        <h1>Age Calculator</h1>
+        <p>Calculate your exact age in years, months and days.</p>
+    </section>
 
-<p>Enter your date of birth to calculate your exact age in years, months and days.</p>
+    <section class="card">
+        <h2>Calculate Your Age</h2>
 
-<label for="dob">Date of Birth</label>
-<input type="date" id="dob">
+        <p>Enter your date of birth to find your exact age from your birth date to today.</p>
 
-<button onclick="calculateAge()">Calculate My Age</button>
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob">
 
-<div class="result" id="result" aria-live="polite"></div>
-</section>
+        <button type="button" onclick="calculateAge()">Calculate My Age</button>
 
-<section class="card">
-<h2>About Age Calculator</h2>
+        <div class="result" id="result" aria-live="polite"></div>
+    </section>
 
-<p>This free Age Calculator helps you find your exact age from your date of birth to today's date.</p>
+    <section class="card">
+        <h2>About Age Calculator</h2>
 
-<p>You can calculate your age in years, months and days without doing manual calculations.</p>
-</section>
+        <p>This free Age Calculator helps you find your exact age from your date of birth to today's date.</p>
 
-<section class="card">
-<h2>How to Use</h2>
-<ol style="padding-left:22px">
-<li>Select your date of birth.</li>
-<li>Click the Calculate My Age button.</li>
-<li>Your exact age will appear below.</li>
-</ol>
-</section>
+        <p>You can calculate your age in years, months and days without doing manual calculations.</p>
+    </section>
+
+    <section class="card">
+        <h2>How to Use</h2>
+
+        <ol>
+            <li>Select your date of birth.</li>
+            <li>Click the Calculate My Age button.</li>
+            <li>Your exact age will appear below.</li>
+        </ol>
+    </section>
 
 </main>
 
 <footer>
-<h3>Noman's Math Tools</h3>
-<p>Free Online Math Calculators & Student Tools</p>
-<p>
-<a href="/">Home</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="terms.html">Terms</a>
-</p>
-<p>© 2026 Noman's Math Tools. All Rights Reserved.</p>
+    <h2>Noman's Method</h2>
+    <p>Making Learning Simple and Accessible.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+
+    <hr>
+
+    <p class="copyright">
+        &copy; 2026 Noman's Method. All Rights Reserved.
+    </p>
 </footer>
 
 <script>
-const dobInput=document.getElementById("dob");
+const dobInput = document.getElementById("dob");
 
-const today=new Date();
-const todayString=[
-today.getFullYear(),
-String(today.getMonth()+1).padStart(2,"0"),
-String(today.getDate()).padStart(2,"0")
+const today = new Date();
+
+const todayString = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
 ].join("-");
 
-dobInput.max=todayString;
+dobInput.max = todayString;
 
-function calculateAge(){
+function calculateAge() {
 
-const value=dobInput.value;
-const result=document.getElementById("result");
+    const value = dobInput.value;
+    const result = document.getElementById("result");
 
-if(!value){
-result.style.display="block";
-result.innerHTML="Please select your date of birth.";
-return;
-}
+    if (!value) {
+        result.style.display = "block";
+        result.innerHTML = "Please select your date of birth.";
+        return;
+    }
 
-const birth=new Date(value+"T00:00:00");
-const now=new Date();
-now.setHours(0,0,0,0);
+    const birth = new Date(value + "T00:00:00");
 
-if(birth>now){
-result.style.display="block";
-result.innerHTML="Future date is not valid.";
-return;
-}
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
 
-let years=now.getFullYear()-birth.getFullYear();
-let months=now.getMonth()-birth.getMonth();
-let days=now.getDate()-birth.getDate();
+    if (isNaN(birth.getTime()) || birth > now) {
+        result.style.display = "block";
+        result.innerHTML = "Please enter a valid date of birth.";
+        return;
+    }
 
-if(days<0){
-months--;
-const previousMonthDays=new Date(
-now.getFullYear(),
-now.getMonth(),
-0
-).getDate();
+    let years = now.getFullYear() - birth.getFullYear();
+    let months = now.getMonth() - birth.getMonth();
+    let days = now.getDate() - birth.getDate();
 
-days+=previousMonthDays;
-}
+    if (days < 0) {
+        months--;
 
-if(months<0){
-years--;
-months+=12;
-}
+        const previousMonthDays = new Date(
+            now.getFullYear(),
+            now.getMonth(),
+            0
+        ).getDate();
 
-result.style.display="block";
-result.innerHTML=
-"<strong>Your Exact Age</strong><br><br>"+
-years+" Years, "+months+" Months, "+days+" Days";
+        days += previousMonthDays;
+    }
+
+    if (months < 0) {
+        years--;
+        months += 12;
+    }
+
+    result.style.display = "block";
+
+    result.innerHTML =
+        "<strong>Your Exact Age</strong>" +
+        '<div class="age-number">' +
+        years + " Years, " +
+        months + " Months, " +
+        days + " Days" +
+        "</div>";
 }
 </script>
 
