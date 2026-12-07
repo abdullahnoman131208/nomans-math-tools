@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free online unit converter for length, weight, temperature and time. Convert units quickly and easily.">
+<title>Unit Converter - Free Online Unit Conversion | Noman's Math Tools</title>
+<link rel="canonical" href="https://nomans-math-tools.pages.dev/unit-converter.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#222;line-height:1.6}
+header{background:#4338ca;color:white;text-align:center;padding:25px 15px}
+header h1{margin:0;font-size:27px}
+.container{max-width:650px;margin:25px auto;padding:15px}
+.card,.info{background:white;padding:25px;border-radius:14px;box-shadow:0 4px 15px #00000012}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+select,input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{width:100%;padding:13px;margin-top:18px;background:#4338ca;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{background:#3730a3}
+#result{margin-top:20px;padding:16px;background:#eef2ff;border-radius:8px;display:none}
+.answer{font-size:25px;font-weight:bold;color:#3730a3;overflow-wrap:anywhere}
+.info{margin-top:20px}
+footer{text-align:center;padding:22px;color:#555}
+a{color:#4338ca}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Unit Converter</h1>
+<p>Convert length, weight, temperature and time</p>
+</header>
+
+<main class="container">
+<div class="card">
+<h2>Convert Units</h2>
+
+<label for="category">Select Category</label>
+<select id="category" onchange="loadUnits()">
+<option value="length">Length</option>
+<option value="weight">Weight</option>
+<option value="temperature">Temperature</option>
+<option value="time">Time</option>
+</select>
+
+<label for="amount">Enter Value</label>
+<input type="number" id="amount" placeholder="Enter a number" step="any">
+
+<label for="fromUnit">From Unit</label>
+<select id="fromUnit"></select>
+
+<label for="toUnit">To Unit</label>
+<select id="toUnit"></select>
+
+<button onclick="convert()">Convert Now</button>
+
+<div id="result" aria-live="polite"></div>
+</div>
+
+<div class="info">
+<h2>About Unit Converter</h2>
+<p>This free tool helps you convert common measurement units quickly.</p>
+<ul>
+<li><strong>Length:</strong> Meter, Kilometer, Centimeter, Millimeter, Mile, Yard, Foot and Inch.</li>
+<li><strong>Weight:</strong> Kilogram, Gram, Milligram, Pound and Ounce.</li>
+<li><strong>Temperature:</strong> Celsius, Fahrenheit and Kelvin.</li>
+<li><strong>Time:</strong> Second, Minute, Hour and Day.</li>
+</ul>
+</div>
+
+<p style="text-align:center;margin-top:20px">
+<a href="index.html">← Back to Home</a>
+</p>
+</main>
+
+<footer>
+<p>© 2026 Noman's Math Tools. All rights reserved.</p>
+</footer>
+
+<script>
+const units={
+length:{
+"Meter":1,
+"Kilometer":1000,
+"Centimeter":0.01,
+"Millimeter":0.001,
+"Mile":1609.344,
+"Yard":0.9144,
+"Foot":0.3048,
+"Inch":0.0254
+},
+weight:{
+"Kilogram":1,
+"Gram":0.001,
+"Milligram":0.000001,
+"Pound":0.45359237,
+"Ounce":0.028349523125
+},
+temperature:{
+"Celsius":1,
+"Fahrenheit":1,
+"Kelvin":1
+},
+time:{
+"Second":1,
+"Minute":60,
+"Hour":3600,
+"Day":86400
+}
+};
+
+function loadUnits(){
+  const category=document.getElementById("category").value;
+  const from=document.getElementById("fromUnit");
+  const to=document.getElementById("toUnit");
+
+  from.innerHTML="";
+  to.innerHTML="";
+
+  Object.keys(units[category]).forEach(unit=>{
+    from.add(new Option(unit,unit));
+    to.add(new Option(unit,unit));
+  });
+
+  if(category==="length"){
+    to.value="Foot";
+  }else if(category==="weight"){
+    to.value="Gram";
+  }else if(category==="temperature"){
+    to.value="Fahrenheit";
+  }else{
+    to.value="Minute";
+  }
+
+  document.getElementById("result").style.display="none";
+}
+
+function convertTemperature(value,from,to){
+  let celsius;
+
+  if(from==="Celsius") celsius=value;
+  else if(from==="Fahrenheit") celsius=(value-32)*5/9;
+  else celsius=value-273.15;
+
+  if(to==="Celsius") return celsius;
+  if(to==="Fahrenheit") return (celsius*9/5)+32;
+  return celsius+273.15;
+}
+
+function convert(){
+  const amount=Number(document.getElementById("amount").value);
+  const category=document.getElementById("category").value;
+  const from=document.getElementById("fromUnit").value;
+  const to=document.getElementById("toUnit").value;
+  const result=document.getElementById("result");
+
+  if(document.getElementById("amount").value.trim()==="" || !Number.isFinite(amount)){
+    result.style.display="block";
+    result.textContent="Please enter a valid number.";
+    return;
+  }
+
+  let answer;
+
+  if(category==="temperature"){
+    answer=convertTemperature(amount,from,to);
+  }else{
+    answer=amount*units[category][from]/units[category][to];
+  }
+
+  if(!Number.isFinite(answer)){
+    result.style.display="block";
+    result.textContent="Unable to convert this value.";
+    return;
+  }
+
+  result.style.display="block";
+  result.innerHTML=
+    "<div>"+amount+" "+from+" =</div>"+
+    "<div class='answer'>"+Number(answer.toPrecision(12))+" "+to+"</div>";
+}
+
+loadUnits();
+</script>
+
+</body>
+</html>
